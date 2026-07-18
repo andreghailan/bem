@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('lpj_reports', function (Blueprint $table) {
+            $table->id();
+            $table->string('judul');
+            $table->text('keterangan')->nullable();
+            $table->string('file_path');
+            $table->foreignId('uploaded_by')->constrained('users')->cascadeOnDelete();
+            $table->enum('uploader_role', ['departemen', 'kementerian', 'admin'])->index();
+            $table->foreignId('kementerian_id')->nullable()->constrained('kementerian')->nullOnDelete();
+            $table->foreignId('departemen_id')->nullable()->constrained('departemen')->nullOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('lpj_reports');
+    }
+};
