@@ -176,7 +176,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ([
             ['nama_layanan' => 'Pengajuan Surat Rekomendasi', 'deskripsi' => 'Layanan pengajuan surat rekomendasi kegiatan mahasiswa.', 'icon' => '📄', 'link_form' => 'https://example.com/form-surat', 'urutan' => 1, 'is_active' => true],
-            ['nama_layanan' => 'Layanan Advokasi', 'deskripsi' => 'Adukan kendala akademik maupun non-akademik secara aman.', 'icon' => '🧭', 'link_form' => 'https://example.com/form-advokasi', 'urutan' => 2, 'is_active' => true],
+            ['nama_layanan' => 'Layanan Advokasi', 'deskripsi' => 'Adukan kendala akademik maupun non-akademik secara aman.', 'icon' => '🧭', 'link_form' => 'https://forms.gle/g3UdbqDeGgHEaw2k9', 'urutan' => 2, 'is_active' => true],
             ['nama_layanan' => 'Kolaborasi Event', 'deskripsi' => 'Ajukan kolaborasi dengan departemen BEM untuk event kampus.', 'icon' => '🎪', 'link_form' => 'https://example.com/form-kolaborasi', 'urutan' => 3, 'is_active' => true],
         ] as $item) {
             Layanan::firstOrCreate(['nama_layanan' => $item['nama_layanan']], $item);

@@ -11,7 +11,7 @@
             
             <div class="relative z-10">
                 <a href="{{ route('beranda') }}#program-kerja" class="inline-flex items-center gap-2 text-sm font-bold text-[#E55836] hover:text-[#FABA3B] transition mb-6">
-                    â† Kembali ke beranda
+                    ← Kembali ke beranda
                 </a>
 
                 <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-black leading-tight">{{ $proker->judul }}</h1>

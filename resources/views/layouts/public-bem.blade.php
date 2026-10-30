@@ -345,7 +345,7 @@
         <div class="section-wrap">
             <div class="h-16 px-4 md:px-6 flex items-center justify-between nav-shell">
                 <a href="{{ route('beranda') }}#beranda" class="flex items-center gap-3 shrink-0">
-                    <img src="{{ $setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/80x80/png' }}" alt="Logo BEM" class="w-8 h-8 rounded-md object-cover border border-[#f2d8ba]/50 shadow-sm bg-white">
+                    <img src="{{ asset('storage/bem/settings/aIORlyuAEMoPbvzwqoPZtDYqa9fZxML06ack1lke.png') }}" alt="Logo BEM" class="w-8 h-8 rounded-md object-cover border border-[#f2d8ba]/50 shadow-sm bg-white">                    
                     <div>
                         <p class="font-bold text-[11px] md:text-xs text-[#fff6eb] leading-none">{{ $setting->nama_bem ?? 'BEM Kabinet NawaSena' }}</p>
                         <p class="text-[10px] text-[#efd7c0] mt-1 leading-none">{{ $setting->periode ?? 'Periode Kepengurusan' }}</p>
