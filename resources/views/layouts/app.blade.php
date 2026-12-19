@@ -1,6 +1,8 @@
 ﻿<!DOCTYPE html>
-<html lang="id" x-data="{ darkMode: localStorage.getItem('darkMode') === null ? window.matchMedia('(prefers-color-scheme: dark)').matches : localStorage.getItem('darkMode') === 'true', sidebarOpen: true }"
+<html lang="id" x-data="{ darkMode: localStorage.getItem('darkMode') === null ? window.matchMedia('(prefers-color-scheme: dark)').matches : localStorage.getItem('darkMode') === 'true', sidebarOpen: window.innerWidth >= 1024, isMobile: window.innerWidth < 1024 }"
       x-init="$watch('darkMode', v => localStorage.setItem('darkMode', v))"
+      @resize.window="if (isMobile && window.innerWidth >= 1024) sidebarOpen = true; isMobile = window.innerWidth < 1024"
+      @keydown.escape.window="if (isMobile) sidebarOpen = false"
       :class="{ 'dark': darkMode }">
 <head>
     <meta charset="UTF-8">
@@ -18,8 +20,10 @@
 <body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-sans antialiased">
 
 <div class="flex h-screen overflow-hidden">
+    <button x-show="isMobile && sidebarOpen" x-cloak type="button" @click="sidebarOpen = false" aria-label="Tutup navigasi" class="fixed inset-0 z-30 bg-neutral-950/45 backdrop-blur-[2px] lg:hidden"></button>
+
     <!-- Sidebar -->
-    <aside x-show="sidebarOpen" class="w-64 bg-white dark:bg-gray-800 shadow-lg flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-gray-700 transition-all duration-300">
+    <aside id="dashboard-sidebar" x-show="sidebarOpen" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="-translate-x-full opacity-0" x-transition:enter-end="translate-x-0 opacity-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="-translate-x-full opacity-0" class="fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-gray-800 shadow-lg flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-gray-700 transition-transform duration-300 lg:static lg:z-auto">
         <!-- Logo -->
         <div class="h-16 flex items-center px-6 border-b border-gray-200 dark:border-gray-700">
             <a href="{{ route('dashboard.index') }}" class="flex items-center gap-3">
@@ -33,7 +37,7 @@
         </div>
 
         <!-- Navigation -->
-        <nav class="flex-1 px-4 py-4 overflow-y-auto space-y-1">
+        <nav @click="if (isMobile && $event.target.closest('a')) sidebarOpen = false" class="flex-1 px-4 py-4 overflow-y-auto space-y-1">
             <!-- Dashboard -->
             <a href="{{ route('dashboard.index') }}" class="sidebar-link {{ request()->routeIs('dashboard.index') ? 'active' : '' }}">
                 <i class="fa-solid fa-house"></i>
@@ -133,7 +137,7 @@
                     <p class="text-xs text-gray-500 dark:text-gray-400 capitalize">{{ auth()->user()->getRoleNames()->first() ?? '' }}</p>
                 </div>
                 <div class="relative">
-                    <button @click="open = !open" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                    <button type="button" @click="open = !open" aria-label="Menu akun" :aria-expanded="open.toString()" class="w-11 h-11 inline-flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                         <i class="fa-solid fa-ellipsis-vertical"></i>
                     </button>
                     <div x-show="open" @click.away="open = false" class="absolute bottom-8 right-0 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-lg border border-gray-200 dark:border-gray-600 py-1 z-50">
@@ -157,25 +161,25 @@
     <!-- Main content -->
     <div class="flex-1 flex flex-col overflow-hidden">
         <!-- Top bar -->
-        <header class="h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center px-6 gap-4">
-            <button @click="sidebarOpen = !sidebarOpen" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+        <header class="h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center px-4 md:px-6 gap-3 md:gap-4">
+            <button type="button" @click="sidebarOpen = !sidebarOpen" :aria-expanded="sidebarOpen.toString()" aria-controls="dashboard-sidebar" aria-label="Buka atau tutup navigasi" class="w-11 h-11 inline-flex items-center justify-center rounded-xl text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
             <div class="flex-1">
-                <h1 class="text-lg font-semibold text-gray-900 dark:text-white">@yield('page-title', 'Dashboard')</h1>
+                <h1 class="truncate text-lg font-semibold text-gray-900 dark:text-white">@yield('page-title', 'Dashboard')</h1>
             </div>
 
             <div class="flex items-center gap-3">
                 <!-- Dark mode toggle -->
-                <button @click="darkMode = !darkMode" class="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
-                    <i class="fa-solid fa-moon"></i>
-                    <i class="fa-solid fa-sun"></i>
+                <button type="button" @click="darkMode = !darkMode" :aria-label="darkMode ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'" class="w-11 h-11 inline-flex items-center justify-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fa-solid fa-moon" x-show="!darkMode" x-cloak></i>
+                    <i class="fa-solid fa-sun" x-show="darkMode" x-cloak></i>
                 </button>
 
                 <!-- Notifications -->
                 <div class="relative" x-data="{ notifOpen: false }">
-                    <button @click="notifOpen = !notifOpen" class="relative p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <button type="button" @click="notifOpen = !notifOpen" :aria-expanded="notifOpen.toString()" aria-label="Notifikasi" class="relative w-11 h-11 inline-flex items-center justify-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                         <i class="fa-solid fa-bell"></i>
                         @php $unread = auth()->user()->unreadNotifications->count(); @endphp
                         @if($unread > 0)
@@ -204,7 +208,7 @@
         </header>
 
         <!-- Page content -->
-        <main class="flex-1 overflow-y-auto p-6">
+        <main class="flex-1 overflow-y-auto p-4 md:p-6">
             @if(session('success'))
                 <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)"
                      class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg flex items-center gap-2">
