@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -19,50 +19,34 @@
 
     <style>
         :root {
-            --navy: #1f2b3c;
-            --indigo: #2f3e54;
-            --gold: #f2c94c;
-            --orange: #ff8c3a;
-            --coral: #ff5a3c;
+            --navy: var(--color-brand-900);
+            --indigo: var(--color-brand-800);
+            --gold: var(--color-gold-500);
+            --orange: var(--color-coral-400);
+            --coral: var(--color-coral-500);
             --pastel-mint: #8ef6d8;
             --pastel-peach: #ffd8b6;
-            --color-primary: {{ ($setting->warna_primer ?? null) ?? 'var(--indigo)' }};
-            --color-secondary: {{ ($setting->warna_sekunder ?? null) ?? 'var(--gold)' }};
-            --font-display: 'Montserrat', sans-serif;
-            --font-body: 'Montserrat', sans-serif;
-            --font-alt: 'Plus Jakarta Sans', sans-serif;
-                --ink: #1f2b3c;
-            --muted: #70759a;
-            --card: #ffffffe6;
-            --stroke: #2f3e541f;
+            --color-primary: {{ $setting->warna_primer ?? 'var(--color-brand-800)' }};
+            --color-secondary: {{ $setting->warna_sekunder ?? 'var(--color-gold-500)' }};
+            --ink: var(--color-neutral-900);
+            --muted: var(--color-neutral-600);
+            --card: rgb(255 255 255 / 92%);
+            --stroke: var(--color-neutral-200);
         }
 
         body {
-            font-family: var(--font-body);
+            font-family: var(--font-sans);
             color: var(--ink);
             margin: 0;
             min-width: 100%;
             overflow-x: hidden;
-            background: #fcfdff;
-        }
-
-        /* Accessibility: clear focus styles and visible focus ring */
-        :focus { outline: none; }
-        :focus-visible {
-            outline: 3px solid #4285f4fa;
-            outline-offset: 3px;
-            border-radius: 6px;
+            background: var(--surface-page);
         }
 
         /* Micro animations */
         .micro-anim { transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s; }
         .micro-anim:hover { transform: translateY(-3px) scale(1.01); }
         .micro-anim:active { transform: translateY(-1px) scale(.997); }
-
-        /* Respect user pref for reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            border: 1px solid #2f3e541f;
-        }
 
         /* Improved contrast helper */
         .high-contrast { color: #07102a; }

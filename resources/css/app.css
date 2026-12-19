@@ -6,8 +6,131 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-50: #f5f6fb;
+    --color-brand-100: #e9ebf5;
+    --color-brand-200: #d1d5eb;
+    --color-brand-300: #acb3d5;
+    --color-brand-400: #858db8;
+    --color-brand-500: #5f6899;
+    --color-brand-600: #444c7c;
+    --color-brand-700: #343c67;
+    --color-brand-800: #252756;
+    --color-brand-900: #1d1f45;
+    --color-brand-950: #151630;
+
+    --color-gold-50: #fffbed;
+    --color-gold-100: #fff3cc;
+    --color-gold-200: #ffe799;
+    --color-gold-300: #fbd66c;
+    --color-gold-400: #f5c34b;
+    --color-gold-500: #faba3b;
+    --color-gold-600: #d99622;
+    --color-gold-700: #a86e17;
+    --color-gold-800: #704810;
+    --color-gold-900: #3e290d;
+
+    --color-coral-50: #fff4f1;
+    --color-coral-100: #ffe3db;
+    --color-coral-200: #ffc6b7;
+    --color-coral-300: #f89b82;
+    --color-coral-400: #ec745b;
+    --color-coral-500: #e55836;
+    --color-coral-600: #c94126;
+    --color-coral-700: #9c2d1b;
+    --color-coral-800: #681d14;
+    --color-coral-900: #38110c;
+
+    --color-neutral-50: #f8f9fc;
+    --color-neutral-100: #eef0f5;
+    --color-neutral-200: #dfe3ec;
+    --color-neutral-300: #c4cad8;
+    --color-neutral-400: #969eb3;
+    --color-neutral-500: #707990;
+    --color-neutral-600: #566076;
+    --color-neutral-700: #3f485d;
+    --color-neutral-800: #2b3347;
+    --color-neutral-900: #192133;
+
+    --color-success-50: #effaf4;
+    --color-success-100: #d8f3e3;
+    --color-success-500: #238653;
+    --color-success-700: #17613c;
+    --color-success-900: #123f2c;
+    --color-warning-50: #fff9e8;
+    --color-warning-100: #fff0c2;
+    --color-warning-500: #b7791f;
+    --color-warning-700: #8a5412;
+    --color-warning-900: #57380e;
+    --color-error-50: #fff1f0;
+    --color-error-100: #ffe0dd;
+    --color-error-300: #f5a49d;
+    --color-error-500: #c43d36;
+    --color-error-700: #922e2a;
+    --color-error-900: #5c211e;
+    --color-info-50: #eef7ff;
+    --color-info-100: #d9edff;
+    --color-info-500: #3477ad;
+    --color-info-700: #285d88;
+    --color-info-900: #1d405c;
+
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+    --radius-control: 0.75rem;
+    --radius-card: 1.25rem;
+    --radius-panel: 1.75rem;
+    --shadow-card: 0 1px 3px rgb(25 33 51 / 8%), 0 8px 24px rgb(25 33 51 / 5%);
+    --shadow-panel: 0 18px 48px rgb(21 22 48 / 12%);
+    --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --duration-fast: 150ms;
+    --duration-standard: 220ms;
+    --duration-slow: 350ms;
+}
+
+:root {
+    color-scheme: light;
+    --bem-brand: var(--color-brand-800);
+    --bem-accent: var(--color-gold-500);
+    --bem-highlight: var(--color-coral-500);
+    --surface-page: var(--color-neutral-50);
+    --surface-card: #ffffff;
+    --text-primary: var(--color-neutral-900);
+    --text-muted: var(--color-neutral-600);
+    --border-subtle: var(--color-neutral-200);
+}
+
+html.dark {
+    color-scheme: dark;
+    --surface-page: #111827;
+    --surface-card: #1f2937;
+    --text-primary: #f3f4f6;
+    --text-muted: #aab3c2;
+    --border-subtle: #374151;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-gold-500);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* ── Custom utility components ── */
@@ -15,56 +138,56 @@
 
     /* Buttons */
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-medium rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-800 hover:bg-brand-900 active:bg-brand-950 text-white text-sm font-semibold rounded-control transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
     }
     .btn-secondary {
-        @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white hover:bg-gray-50 active:bg-gray-100 text-gray-700 text-sm font-medium rounded-xl border border-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-neutral-700 text-sm font-semibold rounded-control border border-neutral-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
     }
     .btn-danger {
-        @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-sm font-medium rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-error-500 hover:bg-error-700 active:bg-error-900 text-white text-sm font-semibold rounded-control transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-error-500 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
     }
 
     /* Form elements */
     .form-label {
-        @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+        @apply block text-sm font-semibold text-neutral-700 dark:text-neutral-200 mb-1.5;
     }
     .form-input {
-        @apply block w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400;
+        @apply block w-full rounded-control border border-neutral-200 bg-white px-3.5 py-3 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm transition focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-transparent dark:bg-neutral-800 dark:border-neutral-700 dark:text-white dark:placeholder-neutral-400;
     }
     .form-input-error {
-        @apply border-red-400 focus:ring-red-300;
+        @apply border-error-500 focus:ring-error-300;
     }
 
     /* Sidebar navigation links */
     .sidebar-link {
-        @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 transition-colors;
+        @apply flex items-center gap-3 px-4 py-2.5 rounded-control text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white transition-colors;
     }
     .sidebar-link.active {
-        @apply bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 font-semibold;
+        @apply bg-brand-50 dark:bg-brand-900/40 text-brand-800 dark:text-gold-200 font-semibold;
     }
 
     /* Badge variants */
     .badge {
-        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
     }
-    .badge-gray   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600; }
-    .badge-blue   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700; }
-    .badge-green  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700; }
-    .badge-yellow { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700; }
-    .badge-red    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700; }
-    .badge-indigo { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700; }
+    .badge-gray   { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-700; }
+    .badge-blue   { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-info-100 text-info-700; }
+    .badge-green  { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-success-100 text-success-700; }
+    .badge-yellow { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-warning-100 text-warning-700; }
+    .badge-red    { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-error-100 text-error-700; }
+    .badge-indigo { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800; }
 
     /* Card */
     .card {
-        @apply bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-5;
+        @apply bg-white dark:bg-neutral-800 rounded-card shadow-card border border-neutral-200 dark:border-neutral-700 p-5;
     }
 
     /* Kanban column */
     .kanban-column {
-        @apply bg-gray-50 dark:bg-gray-900/50 rounded-2xl p-3 min-h-64 flex flex-col gap-2;
+        @apply bg-neutral-50 dark:bg-neutral-900/50 rounded-card p-3 min-h-64 flex flex-col gap-2;
     }
     .kanban-card {
-        @apply bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-700 cursor-grab active:cursor-grabbing select-none hover:shadow-md transition-shadow;
+        @apply bg-white dark:bg-neutral-800 rounded-control p-3 shadow-sm border border-neutral-200 dark:border-neutral-700 cursor-grab active:cursor-grabbing select-none hover:shadow-card transition-shadow;
     }
 
     /* Pagination override (Tailwind default pagination) */
