@@ -38,8 +38,6 @@
             font-family: var(--font-sans);
             color: var(--ink);
             margin: 0;
-            min-width: 100%;
-            overflow-x: hidden;
             background: var(--surface-page);
         }
 
@@ -52,10 +50,24 @@
         .high-contrast { color: #07102a; }
 
         html {
-            border: 1px solid #2f3e541a;
             padding: 0;
             width: 100%;
-            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        main section[id],
+        footer[id] {
+            scroll-margin-top: 6rem;
+        }
+
+        main {
+            overflow-x: clip;
+        }
+
+        main section h2.font-display:not(#hero-heading):not(.section-title) {
+            font-size: clamp(2.25rem, 5vw, 4.5rem);
+            line-height: 1.08;
         }
 
         .font-display {
@@ -64,7 +76,6 @@
         }
 
         .section-wrap {
-            border: 1px solid #2f3e541f;
             margin: 0 auto;
             padding-left: 1rem;
             padding-right: 1rem;
@@ -251,7 +262,6 @@
         .marquee-wrap:hover .marquee-track {
             animation-play-state: paused;
         }
-            background: #1f2b3c99;
         @keyframes marquee {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
@@ -292,51 +302,119 @@
         }
 
         .nav-shell {
-            background: #1f2b3c99;
-            border: 1px solid #0f13330f;
-            box-shadow: 0 18px 40px #0b13332e;
-            border-radius: 12px;
-            backdrop-filter: blur(8px);
+            background: rgb(21 22 48 / 72%);
+            border: 1px solid rgb(255 255 255 / 12%);
+            box-shadow: 0 12px 32px rgb(21 22 48 / 18%);
+            border-radius: 1.25rem;
+            backdrop-filter: blur(16px) saturate(140%);
+            transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .nav-shell--solid {
+            background: rgb(21 22 48 / 96%);
+            border-color: rgb(255 255 255 / 18%);
+            box-shadow: 0 16px 38px rgb(21 22 48 / 24%);
         }
 
         .nav-link {
-            color: #f4f7ff;
-            font-size: .78rem;
+            position: relative;
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            color: rgb(255 255 255 / 78%);
+            font-size: .76rem;
             font-weight: 700;
             letter-spacing: .01em;
+            transition: color 180ms ease;
         }
 
-        .nav-link:hover {
-            color: var(--gold);
+        .nav-link::after {
+            position: absolute;
+            right: 0;
+            bottom: 5px;
+            left: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--gold);
+            content: '';
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 180ms ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.is-active {
+            color: #ffffff;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            transform: scaleX(1);
         }
 
         .nav-login {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
             background: var(--gold);
             color: var(--navy);
             font-size: .72rem;
             font-weight: 800;
             padding: .5rem 1.05rem;
-            border-radius: .6rem;
-            box-shadow: 0 8px 20px #f2c94c29;
+            border-radius: .75rem;
+            box-shadow: 0 8px 20px rgb(250 186 59 / 16%);
+            transition: transform 180ms ease, background-color 180ms ease;
         }
+
+        .nav-login:hover {
+            background: var(--color-gold-300);
+            transform: translateY(-1px);
+        }
+
+        .skip-link {
+            position: fixed;
+            top: .75rem;
+            left: .75rem;
+            z-index: 100;
+            transform: translateY(-160%);
+            border-radius: .75rem;
+            background: white;
+            color: var(--navy);
+            padding: .75rem 1rem;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgb(21 22 48 / 18%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1023px) {
+            .nav-shell {
+                border-radius: 1rem;
+            }
+        }
+
     </style>
     @stack('styles')
 </head>
-<body x-data="{ mobileOpen: false, navSolid: false }" @scroll.window="navSolid = window.scrollY > 24" class="antialiased bg-white text-slate-800 relative font-sans">
+<body x-data="{ mobileOpen: false, navSolid: false }" @scroll.window="navSolid = window.scrollY > 24" @keydown.escape.window="mobileOpen = false" class="antialiased bg-white text-neutral-900 relative font-sans">
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     
     <!-- Header/Navbar -->
-    <header class="fixed top-0 inset-x-0 z-50 pt-4 transition-all duration-300">
+    <header class="fixed top-0 inset-x-0 z-50 pt-3 transition-all duration-300">
         <div class="section-wrap">
-            <div class="h-16 px-4 md:px-6 flex items-center justify-between nav-shell">
+            <div class="h-16 px-4 md:px-6 flex items-center justify-between nav-shell" :class="{ 'nav-shell--solid': navSolid }">
                 <a href="{{ route('beranda') }}#beranda" class="flex items-center gap-3 shrink-0">
-                    <img src="{{ asset('storage/bem/settings/aIORlyuAEMoPbvzwqoPZtDYqa9fZxML06ack1lke.png') }}" alt="Logo BEM" class="w-8 h-8 rounded-md object-cover border border-[#f2d8ba]/50 shadow-sm bg-white">                    
+                    <img src="{{ $setting?->logo ? asset('storage/' . $setting->logo) : asset('bem.png') }}" alt="Logo BEM" class="w-10 h-10 rounded-xl object-contain border border-white/20 shadow-sm bg-white p-1">
                     <div>
                         <p class="font-bold text-[11px] md:text-xs text-[#fff6eb] leading-none">{{ $setting->nama_bem ?? 'BEM Kabinet NawaSena' }}</p>
                         <p class="text-[10px] text-[#efd7c0] mt-1 leading-none">{{ $setting->periode ?? 'Periode Kepengurusan' }}</p>
                     </div>
                 </a>
 
-                <nav class="hidden md:flex items-center gap-5">
+                <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-4">
                     <a href="{{ route('beranda') }}#beranda" class="nav-link">Beranda</a>
                     <a href="{{ route('beranda') }}#tentang" class="nav-link">Profil</a>
                     <a href="{{ route('beranda') }}#berita" class="nav-link">Berita</a>
@@ -367,22 +445,22 @@
                     @endauth
                 </nav>
 
-                <button @click="mobileOpen = !mobileOpen" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/20 bg-[#252756]/80 text-white backdrop-blur shadow-lg">
+                <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()" :aria-label="mobileOpen ? 'Tutup navigasi' : 'Buka navigasi'" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/20 bg-[#252756]/80 text-white backdrop-blur shadow-lg">
                     <i class="fa-solid fa-bars" x-show="!mobileOpen"></i>
                     <i class="fa-solid fa-xmark" x-show="mobileOpen"></i>
                 </button>
             </div>
 
-            <div x-show="mobileOpen" x-cloak class="md:hidden pb-4" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2">
-                <div class="mt-2 p-3 rounded-xl border border-white/10 bg-[#252756]/95 backdrop-blur-xl space-y-1 text-sm text-white shadow-2xl">
-                    <a href="{{ route('beranda') }}#beranda" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Beranda</a>
-                    <a href="{{ route('beranda') }}#tentang" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Profil</a>
-                    <a href="{{ route('beranda') }}#berita" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Berita</a>
-                    <a href="{{ route('beranda') }}#artikel" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Artikel</a>
-                    <a href="{{ route('beranda') }}#program-kerja" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Informasi</a>
-                    <a href="{{ route('beranda') }}#layanan" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Layanan</a>
-                    <a href="{{ route('beranda') }}#galeri" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Galeri</a>
-                    <a href="{{ route('beranda') }}#kontak" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Kontak</a>
+            <div id="mobile-nav" x-show="mobileOpen" x-cloak class="lg:hidden pb-4" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2">
+                <nav aria-label="Navigasi mobile" class="mt-2 p-3 rounded-2xl border border-white/10 bg-[#252756]/95 backdrop-blur-xl space-y-1 text-sm text-white shadow-2xl">
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#beranda" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Beranda</a>
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#tentang" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Profil</a>
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#berita" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Berita</a>
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#artikel" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Artikel</a>
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#program-kerja" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Informasi</a>
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#layanan" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Layanan</a>
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#galeri" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Galeri</a>
+                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#kontak" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Kontak</a>
                     <div class="pt-2 mt-2 border-t border-white/10 space-y-1">
                         @auth
                             <div class="px-4 py-2 text-sm font-bold text-[#FABA3B] border-b border-white/10 mb-2">Halo, {{ strtok(Auth::user()->name, ' ') }} 👋</div>
@@ -398,16 +476,16 @@
                             <a href="{{ route('login') }}" class="block px-4 py-2.5 rounded-lg bg-[#FABA3B] text-[#252756] font-bold text-center shadow-lg shadow-[#E55836]/40 hover:bg-[#ffe08a] transition duration-300 mt-2">LOGIN</a>
                         @endauth
                     </div>
-                </div>
+                </nav>
             </div>
         </div>
     </header>
 
-    <main class="{{ request()->routeIs('beranda', 'portal.*') ? '' : 'pt-16' }}">
+    <main id="main-content" class="{{ request()->routeIs('beranda', 'portal.*') ? '' : 'pt-16' }}">
         @yield('content')
     </main>
 
-    <footer id="kontak" class="relative border-t border-white/10" style="background: #252756;">
+    <footer id="kontak" class="relative border-t border-white/10" style="background: var(--color-brand-800);">
         <div class="section-wrap py-12 md:py-16 grid lg:grid-cols-12 gap-10 items-start relative overflow-hidden">
             <div class="absolute top-0 right-0 w-80 h-80 opacity-[0.04] rounded-full blur-3xl pointer-events-none" style="background: #ffe08a;"></div>
             
@@ -447,7 +525,7 @@
             </div>
         </div>
 
-        <div class="bg-[#1f2b3c]/80 border-t border-white/10">
+        <div class="bg-brand-900/80 border-t border-white/10">
             <div class="section-wrap py-6">
                 <p class="text-xs text-white/70 text-center font-medium">Copyright All Rights Reserved © {{ date('Y') }} - Departemen Media Informasi {{ $setting->nama_bem ?? 'BEM Kabinet NawaSena' }} | STT NURUL FIKRI</p>
             </div>
@@ -460,17 +538,45 @@
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            AOS.init({ duration: 650, once: true, offset: 80 });
+            if (window.AOS) {
+                AOS.init({ duration: 650, once: true, offset: 80 });
+            }
+
+            const navLinks = Array.from(document.querySelectorAll('.nav-link[href*="#"]'));
+            const observedSections = navLinks
+                .map((link) => {
+                    const targetUrl = new URL(link.href, window.location.href);
+                    return targetUrl.pathname === window.location.pathname
+                        ? document.getElementById(targetUrl.hash.slice(1))
+                        : null;
+                })
+                .filter(Boolean);
+
+            if ('IntersectionObserver' in window && observedSections.length) {
+                const observer = new IntersectionObserver((entries) => {
+                    const visibleSection = entries
+                        .filter((entry) => entry.isIntersecting)
+                        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+                    if (!visibleSection) return;
+
+                    navLinks.forEach((link) => {
+                        const targetUrl = new URL(link.href, window.location.href);
+                        const isActive = targetUrl.hash === `#${visibleSection.target.id}`;
+                        link.classList.toggle('is-active', isActive);
+                        if (isActive) {
+                            link.setAttribute('aria-current', 'location');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -65% 0px' });
+
+                observedSections.forEach((section) => observer.observe(section));
+            }
         });
     </script>
     
-    <!-- Global Cinematic Film Grain / Noise Texture Overlay -->
-    <svg class="pointer-events-none fixed inset-0 w-full h-full z-[9999] opacity-[0.04]" style="mix-blend-mode: multiply;">
-        <filter id="globalNoise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
-        </filter>
-        <rect width="100%" height="100%" filter="url(#globalNoise)"/>
-    </svg>
 </body>
 </html>
 
