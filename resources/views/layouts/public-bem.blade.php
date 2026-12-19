@@ -45,6 +45,10 @@
         .micro-anim { transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s; }
         .micro-anim:hover { transform: translateY(-3px) scale(1.01); }
         .micro-anim:active { transform: translateY(-1px) scale(.997); }
+        .gallery-tile { transition: transform 220ms var(--ease-standard), box-shadow 220ms var(--ease-standard); }
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .gallery-tile:hover { transform: translateY(-3px); }
+        }
 
         /* Improved contrast helper */
         .high-contrast { color: #07102a; }
@@ -396,6 +400,19 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track,
+            .parallax > use,
+            .blob--soft {
+                animation: none !important;
+            }
+
+            .stagger-grid > * {
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
     </style>
     @stack('styles')
 </head>
@@ -534,12 +551,17 @@
 
     @stack('scripts')
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (window.AOS) {
-                AOS.init({ duration: 650, once: true, offset: 80 });
+                AOS.init({
+                    duration: 520,
+                    easing: 'ease-out-cubic',
+                    once: true,
+                    offset: 64,
+                    disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                });
             }
 
             const navLinks = Array.from(document.querySelectorAll('.nav-link[href*="#"]'));
