@@ -5,6 +5,12 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+body:not(.aos-ready) [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
 /* Authentication pages always use the light visual system.
    Dark mode remains available for the authenticated dashboard. */
 .auth-page {

@@ -587,6 +587,7 @@
                     offset: 64,
                     disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
                 });
+                document.body.classList.add('aos-ready');
             }
 
             const navLinks = Array.from(document.querySelectorAll('.nav-link[href*="#"]'));
