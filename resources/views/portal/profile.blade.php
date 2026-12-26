@@ -1,5 +1,5 @@
 ﻿@extends('layouts.public-bem')
-@section('title', 'Profil Saya - LENTERA')
+@section('title', 'Profil Saya')
 
 @section('content')
 <!-- Dark Hero Section -->

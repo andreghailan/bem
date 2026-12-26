@@ -73,7 +73,7 @@
     --color-info-700: #285d88;
     --color-info-900: #1d405c;
 
-    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
 
     --radius-control: 0.75rem;
@@ -111,6 +111,33 @@ html.dark {
 body {
     font-family: var(--font-sans);
     color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+}
+
+p,
+li,
+dd,
+dt {
+    text-wrap: pretty;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
 }
 
 [x-cloak] {

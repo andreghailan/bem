@@ -1,5 +1,5 @@
 ﻿@extends('layouts.public-bem')
-@section('title', 'LENTERA - Layanan Tanggap Aspirasi Mahasiswa')
+@section('title', 'LENTERA')
 
 @section('content')
 <!-- Hero Section (Cinematic Dark Theme matching Beranda) -->

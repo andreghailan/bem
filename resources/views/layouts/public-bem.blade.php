@@ -4,12 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', ($setting->nama_bem ?? 'Website BEM'))</title>
-    <meta name="description" content="@yield('meta_description', ($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'))">
+    <title>@yield('title', 'Beranda') &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}</title>
+    <meta name="description" content="@yield('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152))">
+    <meta name="theme-color" content="#252756">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $setting->nama_bem ?? 'Website BEM' }}">
+    <meta property="og:title" content="@yield('title', 'Beranda') &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}">
+    <meta property="og:description" content="@yield('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152))">
+    <meta property="og:url" content="{{ request()->url() }}">
+    <meta property="og:image" content="{{ $setting?->logo ? asset('storage/' . $setting->logo) : asset('favicon.ico') }}">
+    <meta property="og:image:alt" content="Logo {{ $setting->nama_bem ?? 'Badan Eksekutif Mahasiswa' }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="@yield('title', 'Beranda') &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}">
+    <meta name="twitter:description" content="@yield('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152))">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    @stack('meta')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -39,6 +53,9 @@
             color: var(--ink);
             margin: 0;
             background: var(--surface-page);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
         /* Micro animations */
@@ -77,6 +94,14 @@
         .font-display {
             font-family: var(--font-display);
             letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+
+        p,
+        li,
+        dd,
+        dt {
+            text-wrap: pretty;
         }
 
         .section-wrap {
@@ -507,7 +532,7 @@
             <div class="absolute top-0 right-0 w-80 h-80 opacity-[0.04] rounded-full blur-3xl pointer-events-none" style="background: #ffe08a;"></div>
             
             <div class="lg:col-span-3 flex items-start gap-4 relative z-10">
-                <img src="{{ $setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/140x140/png' }}" alt="Logo BEM" class="w-24 h-24 object-contain">
+                <img src="{{ $setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/140x140/png' }}" alt="Logo BEM" loading="lazy" decoding="async" class="w-24 h-24 object-contain">
                 <div>
                     <h3 class="font-display text-3xl text-white leading-none font-black">{{ $setting->nama_bem ?? 'BEM Kabinet NawaSena' }}</h3>
                     <p class="text-xs text-[#ffe08a] mt-2 font-bold uppercase tracking-wide">Periode {{ $setting->periode ?? '2026/2027' }}</p>

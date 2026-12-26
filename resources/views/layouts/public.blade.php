@@ -4,8 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Aspirasi Warga') â€” BEM 2026</title>
+    <title>@yield('title', 'Aspirasi Warga') &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}</title>
+    <meta name="theme-color" content="#252756">
+    <meta name="description" content="@yield('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152))">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $setting->nama_bem ?? 'Website BEM' }}">
+    <meta property="og:title" content="@yield('title', 'Aspirasi Warga') &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}">
+    <meta property="og:description" content="@yield('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152))">
+    <meta property="og:url" content="{{ request()->url() }}">
+    <meta property="og:image" content="{{ $setting?->logo ? asset('storage/' . $setting->logo) : asset('favicon.ico') }}">
+    <meta property="og:image:alt" content="Logo {{ $setting->nama_bem ?? 'Badan Eksekutif Mahasiswa' }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="@yield('title', 'Aspirasi Warga') &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}">
+    <meta name="twitter:description" content="@yield('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152))">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     @stack('meta')
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     @livewireStyles
@@ -91,7 +108,6 @@
     @yield('content')
 </main>
 
-@php($setting = \App\Models\BemSetting::query()->first())
 <footer id="kontak" class="mt-10 rounded-t-[1.6rem] overflow-hidden border-t border-[#d7c2ac] bg-[#f8f2ea]">
     <div class="w-full px-4 sm:px-6 lg:px-8 py-8 md:py-10 grid lg:grid-cols-12 gap-7 items-start relative">
         <div class="lg:col-span-3 flex items-start gap-3">

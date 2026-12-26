@@ -1,5 +1,5 @@
 ﻿@extends('layouts.public-bem')
-@section('title', 'LENTERA - Buat Aspirasi')
+@section('title', 'Buat Aspirasi')
 
 @section('content')
 <div class="bg-[#f8fafc] pt-28 pb-16 relative">

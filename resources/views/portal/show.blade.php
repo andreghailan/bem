@@ -1,5 +1,5 @@
 ﻿@extends('layouts.public-bem')
-@section('title', 'LENTERA - ' . $aspirasi->title)
+@section('title', $aspirasi->title)
 
 @push('meta')
 <meta property="og:title" content="{{ $aspirasi->title }}">

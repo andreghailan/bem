@@ -8,10 +8,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') â€” BEM System</title>
+    <title>@yield('title', 'Dashboard') &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}</title>
+    <meta name="theme-color" content="#252756">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     @livewireStyles
@@ -32,7 +34,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                     </svg>
                 </div>
-                <span class="font-bold text-gray-900 dark:text-white text-lg">BEM 2026</span>
+                <span class="font-bold text-gray-900 dark:text-white text-lg">{{ $setting->nama_bem ?? 'Website BEM' }}</span>
             </a>
         </div>
 
@@ -131,7 +133,7 @@
         <!-- User info at bottom -->
         <div class="border-t border-gray-200 dark:border-gray-700 p-4">
             <div class="flex items-center gap-3" x-data="{ open: false }">
-                <img src="{{ auth()->user()->avatar_url }}" alt="avatar" class="w-9 h-9 rounded-full object-cover">
+                <img src="{{ auth()->user()->avatar_url }}" alt="" aria-hidden="true" class="w-9 h-9 rounded-full object-cover">
                 <div class="flex-1 min-w-0">
                     <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{{ auth()->user()->name }}</p>
                     <p class="text-xs text-gray-500 dark:text-gray-400 capitalize">{{ auth()->user()->getRoleNames()->first() ?? '' }}</p>
@@ -203,7 +205,7 @@
                     </div>
                 </div>
 
-                <img src="{{ auth()->user()->avatar_url }}" alt="avatar" class="w-9 h-9 rounded-full object-cover border-2 border-indigo-200">
+                <img src="{{ auth()->user()->avatar_url }}" alt="" aria-hidden="true" class="w-9 h-9 rounded-full object-cover border-2 border-indigo-200">
             </div>
         </header>
 

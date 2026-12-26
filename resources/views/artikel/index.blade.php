@@ -1,6 +1,6 @@
 ﻿@extends('layouts.public-bem')
 
-@section('title', (($mode ?? 'artikel') === 'berita' ? 'Berita' : 'Artikel') . ' - ' . ($setting->nama_bem ?? 'BEM'))
+@section('title', (($mode ?? 'artikel') === 'berita' ? 'Berita' : 'Artikel'))
 
 @section('content')
 <div class="bg-[#f8fafc] pt-28 pb-16 relative">
@@ -31,7 +31,7 @@
                     @forelse($artikel as $item)
                         <article class="group relative bg-white/80 backdrop-blur-md rounded-3xl border border-black/10 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500">
                             <div class="overflow-hidden h-56 relative">
-                                <img src="{{ $item->gambar_cover ? asset('storage/' . $item->gambar_cover) : 'https://placehold.co/800x500/png' }}" alt="{{ $item->judul }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <img src="{{ $item->gambar_cover ? asset('storage/' . $item->gambar_cover) : 'https://placehold.co/800x500/png' }}" alt="{{ $item->judul }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                                 <div class="absolute top-4 left-4">
                                     <span class="inline-flex text-[10px] font-black px-3 py-1.5 rounded-full bg-[#E55836] text-white uppercase tracking-wider shadow-lg">{{ $item->kategori }}</span>
                                 </div>

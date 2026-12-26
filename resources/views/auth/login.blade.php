@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk â€” BEM 2026</title>
+    <title>Masuk &mdash; {{ $setting->nama_bem ?? 'Website BEM' }}</title>
+    <meta name="theme-color" content="#252756">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-50 flex items-center justify-center p-4" x-data>
@@ -16,7 +21,7 @@
                     <i class="fa-solid fa-right-to-bracket text-3xl text-white"></i>
                 </div>
                 <h1 class="text-2xl font-bold text-gray-900">Selamat Datang</h1>
-                <p class="text-gray-500 text-sm mt-1">Masuk ke akun BEM 2026 Anda</p>
+                <p class="text-gray-500 text-sm mt-1">Masuk ke akun {{ $setting->nama_bem ?? 'Website BEM' }} Anda</p>
             </div>
 
             @if($errors->any())

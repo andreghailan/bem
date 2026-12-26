@@ -1,7 +1,7 @@
 ﻿@extends('layouts.public-bem')
 
-@section('title', $artikel->judul . ' - ' . ($setting->nama_bem ?? 'BEM'))
-@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($artikel->ringkasan ?: $artikel->konten), 155))
+@section('title', $artikel->judul)
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($artikel->ringkasan ?: $artikel->konten), 152))
 
 @section('content')
 <div class="bg-[#f8fafc] pt-28 pb-16 relative">
@@ -31,7 +31,7 @@
                 </div>
 
                 @if($artikel->gambar_cover)
-                    <img src="{{ asset('storage/' . $artikel->gambar_cover) }}" alt="{{ $artikel->judul }}" class="w-full h-[400px] object-cover rounded-3xl mt-8 shadow-lg border border-black/5">
+                    <img src="{{ asset('storage/' . $artikel->gambar_cover) }}" alt="{{ $artikel->judul }}" loading="lazy" decoding="async" class="w-full h-[400px] object-cover rounded-3xl mt-8 shadow-lg border border-black/5">
                 @endif
 
                 <article class="prose prose-slate max-w-none mt-10 bg-white/80 backdrop-blur-sm rounded-3xl border border-black/5 p-6 md:p-10 shadow-sm">

@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 @section('title', 'Dashboard Kementerian')
-@section('page-title', 'Dashboard â€” ' . ($kementerian->name ?? ''))
+@section('page-title', 'Dashboard - ' . ($kementerian->name ?? ''))
 
 @section('content')
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
