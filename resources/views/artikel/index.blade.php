@@ -41,7 +41,7 @@
                                 <p class="text-sm text-[#252756]/70 mt-3 leading-relaxed">{{ \Illuminate\Support\Str::limit($item->ringkasan ?: strip_tags($item->konten), 100) }}</p>
                                 
                                 <div class="mt-5 pt-5 border-t border-black/5 flex items-center justify-between">
-                                    <a href="{{ route('artikel.show', $item->slug) }}" class="inline-block text-sm font-bold text-[#E55836] group-hover:text-[#FABA3B] transition">Baca Selengkapnya â†’</a>
+                                    <a href="{{ route('artikel.show', $item->slug) }}" class="inline-flex items-center gap-2 text-sm font-bold text-[#E55836] group-hover:text-[#FABA3B] transition">Baca selengkapnya <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </article>

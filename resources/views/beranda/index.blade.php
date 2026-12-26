@@ -317,7 +317,7 @@
                             </div>
                             <h3 class="font-black text-lg mt-5 text-[#252756] group-hover:text-[#E55836] transition">{{ $item->nama_layanan }}</h3>
                             <p class="text-xs md:text-sm text-[#252756]/75 mt-3 leading-relaxed">{{ \Illuminate\Support\Str::limit($item->deskripsi, 90) }}</p>
-                            <div class="mt-4 inline-flex items-center gap-2 text-[#E55836] text-xs font-bold group-hover:gap-3 transition">Explore →</div>
+                            <div class="mt-4 inline-flex items-center gap-2 text-[#E55836] text-xs font-bold group-hover:gap-3 transition">Lihat layanan <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></div>
                         </div>
                     </a>
                 @empty
@@ -399,7 +399,7 @@
     <div class="panel grid lg:grid-cols-2 gap-8 items-center p-6 md:p-8 bg-[#f5f7fb]">
         <div data-aos="fade-up">
             <p class="text-sm uppercase tracking-wide text-[#5e6675]">Video</p>
-            <h2 class="section-title mt-2">Company Profile</h2>
+            <h2 class="section-title mt-2">Profil Organisasi</h2>
             <p class="text-[#5e6675] mt-3">Kenali lebih dekat gerakan, program, dan semangat kolaborasi BEM.</p>
         </div>
         <div data-aos="fade-left" class="aspect-video rounded-2xl overflow-hidden bg-[#eef1f4] border border-[#d9e0e8]">
@@ -407,7 +407,7 @@
                 @php
                     $embedUrl = preg_replace('/watch\?v=([^&]+)/', 'embed/$1', $setting->link_youtube_profile);
                 @endphp
-                <iframe class="w-full h-full" src="{{ $embedUrl }}" title="Company Profile" loading="lazy" allowfullscreen></iframe>
+                <iframe class="w-full h-full" src="{{ $embedUrl }}" title="Profil Organisasi" loading="lazy" allowfullscreen></iframe>
             @else
                 <div class="w-full h-full grid place-items-center text-[#5e6675]">Link YouTube belum diatur.</div>
             @endif
@@ -422,8 +422,8 @@
         
         <div class="relative text-center mb-12 z-10" data-aos="fade-up">
             <p class="inline-block px-4 py-2 rounded-full bg-[#ff8c3a]/20 text-[#ff8c3a] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-solid fa-hashtag mr-2" aria-hidden="true"></i>Media Sosial</p>
-            <h2 class="font-display text-5xl md:text-7xl text-[#252756] font-black leading-tight">Instagram<span class="text-[#E55836]"> Feed</span></h2>
-            <p class="mt-6 text-[#252756]/80 text-sm md:text-base">List beberapa feed terbaru dari instagram BEM Kabinet NawaSena</p>
+            <h2 class="font-display text-5xl md:text-7xl text-[#252756] font-black leading-tight">Instagram<span class="text-[#E55836]"> BEM</span></h2>
+            <p class="mt-6 text-[#252756]/80 text-sm md:text-base">Beberapa kiriman terbaru dari Instagram BEM Kabinet NawaSena.</p>
         </div>
 
         <div class="relative grid md:grid-cols-3 gap-7 mt-12 z-10">
@@ -435,7 +435,7 @@
                             <div class="w-6 h-6 rounded-full bg-[#FABA3B] shadow-lg"></div>
                             <span class="text-xs font-black text-[#252756] uppercase tracking-wide">{{ $post->author_name ?: 'bemnawasena' }}</span>
                         </div>
-                        <span class="text-[10px] px-3 py-1 rounded-full bg-[#E55836] text-[#252756] font-bold uppercase">Live</span>
+                        <span class="text-[10px] px-3 py-1 rounded-full bg-[#E55836] text-[#252756] font-bold uppercase">Kiriman</span>
                     </div>
 
                     <!-- Image - Portrait 4:5 -->

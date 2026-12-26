@@ -12,7 +12,7 @@
             
             <div class="relative z-10">
                 <a href="{{ route('artikel.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-[#E55836] hover:text-[#FABA3B] transition mb-6">
-                    â† Kembali ke daftar
+                    <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Kembali ke daftar artikel
                 </a>
 
                 <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-black leading-tight">{{ $artikel->judul }}</h1>

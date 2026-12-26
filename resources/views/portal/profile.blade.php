@@ -51,12 +51,12 @@
                             <input type="text" value="{{ auth()->user()->email }}" disabled class="w-full border border-black/5 bg-slate-100 rounded-xl px-4 py-3 text-sm text-[#252756]/50 font-medium cursor-not-allowed">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-[#252756]/60 uppercase tracking-wider mb-1.5">Password Baru <span class="text-[#252756]/30 normal-case tracking-normal text-[10px]">(Opsional)</span></label>
+                            <label class="block text-[11px] font-bold text-[#252756]/60 uppercase tracking-wider mb-1.5">Kata Sandi Baru <span class="text-[#252756]/30 normal-case tracking-normal text-[10px]">(Opsional)</span></label>
                             <input type="password" name="password" placeholder="Kosongkan jika tidak diubah" class="w-full border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FABA3B] focus:ring-1 focus:ring-[#FABA3B] bg-[#f8fafc] transition-all text-[#252756] @error('password') border-red-400 @enderror">
                             @error('password')<p class="text-xs text-red-500 mt-1.5 font-medium">{{ $message }}</p>@enderror
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-[#252756]/60 uppercase tracking-wider mb-1.5">Konfirmasi Password</label>
+                            <label class="block text-[11px] font-bold text-[#252756]/60 uppercase tracking-wider mb-1.5">Konfirmasi Kata Sandi</label>
                             <input type="password" name="password_confirmation" placeholder="Ulangi password baru" class="w-full border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FABA3B] focus:ring-1 focus:ring-[#FABA3B] bg-[#f8fafc] transition-all text-[#252756]">
                         </div>
                         <button type="submit" class="w-full bg-[#252756] hover:bg-[#1a1c3f] text-white text-sm font-bold py-3.5 rounded-xl transition-colors shadow-lg shadow-[#252756]/20 flex items-center justify-center gap-2 mt-2 cursor-pointer">

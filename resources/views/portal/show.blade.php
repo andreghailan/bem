@@ -161,8 +161,8 @@
                     <form method="POST" action="{{ route('portal.like', $aspirasi) }}" class="relative z-10 like-form">
                         @csrf
                         <button type="submit" id="like-btn" class="w-full flex flex-col items-center gap-3 group">
-                            <div class="like-icon w-20 h-20 rounded-full bg-slate-50 border border-black/5 flex items-center justify-center text-4xl group-hover:scale-110 group-hover:bg-[#FABA3B]/20 group-hover:border-[#FABA3B]/30 group-hover:-translate-y-1 transition-all duration-300 shadow-sm cursor-pointer">
-                                ðŸ‘
+                            <div class="like-icon w-20 h-20 rounded-full bg-slate-50 border border-black/5 flex items-center justify-center text-4xl group-hover:scale-110 group-hover:bg-[#FABA3B]/20 group-hover:border-[#FABA3B]/30 group-hover:-translate-y-1 transition-all duration-300 shadow-sm cursor-pointer" aria-hidden="true">
+                                <i class="fa-solid fa-thumbs-up"></i>
                             </div>
                             <div>
                                 <span class="like-count block font-black text-3xl text-[#252756]">{{ $aspirasi->likes_count }}</span>

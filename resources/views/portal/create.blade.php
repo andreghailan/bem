@@ -70,7 +70,7 @@
                 <div class="flex flex-wrap gap-1.5 mb-2">
                     <template x-for="tag in tags" :key="tag">
                         <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full text-xs">#<span x-text="tag"></span>
-                            <button type="button" @click="removeTag(tag)" class="hover:text-red-500 ml-0.5">Ã—</button>
+                            <button type="button" @click="removeTag(tag)" :aria-label="'Hapus tag ' + tag" class="w-6 h-6 inline-flex items-center justify-center hover:text-red-500 ml-0.5"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                             <input type="hidden" :name="'tags[]'" :value="tag">
                         </span>
                     </template>
@@ -79,7 +79,7 @@
                     <input type="text" x-model="tagInput" @keydown.enter.prevent="addTag" @keydown.comma.prevent="addTag"
                            placeholder="Ketik tag lalu Enter (misal: infrastruktur)"
                            class="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300">
-                    <button type="button" @click="addTag" class="px-3 py-2 bg-amber-100 text-amber-700 rounded-xl text-sm font-medium hover:bg-amber-200 transition-colors">+ Add</button>
+                    <button type="button" @click="addTag" class="min-h-11 px-3 py-2 bg-amber-100 text-amber-700 rounded-xl text-sm font-medium hover:bg-amber-200 transition-colors"><i class="fa-solid fa-plus mr-1" aria-hidden="true"></i>Tambah</button>
                 </div>
                 <p class="text-xs text-gray-400 mt-1">Contoh: jalan, pendidikan, air-bersih</p>
             </div>
@@ -91,7 +91,7 @@
                        class="w-full border border-dashed border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 cursor-pointer">
                 <div class="grid grid-cols-3 gap-2 mt-2" x-show="photos.length > 0">
                     <template x-for="src in photos">
-                        <img :src="src" class="rounded-xl object-cover aspect-video w-full">
+                        <img :src="src" alt="Pratinjau foto pendukung" loading="lazy" decoding="async" class="rounded-xl object-cover aspect-video w-full">
                     </template>
                 </div>
                 @error('photos.*')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
@@ -124,7 +124,7 @@
             </div>
 
             <button type="submit" class="w-full bg-[#FABA3B] hover:bg-[#ffe08a] text-[#252756] font-black py-4 rounded-xl transition duration-300 text-sm uppercase tracking-wider shadow-lg shadow-[#FABA3B]/30 hover:scale-105">
-                Kirim Aspirasi ðŸš€
+                <i class="fa-solid fa-paper-plane mr-2" aria-hidden="true"></i>Kirim aspirasi
             </button>
         </form>
         </div>

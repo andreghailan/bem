@@ -10,22 +10,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-50 flex items-center justify-center p-4" x-data>
+<body class="min-h-screen bg-neutral-50 flex items-center justify-center p-4" x-data>
     <div class="w-full max-w-md">
         <!-- Card -->
-        <div class="bg-white rounded-2xl shadow-xl p-8">
+        <div class="card p-6 sm:p-8 shadow-panel">
             <!-- Logo -->
             <div class="text-center mb-8">
-                <div class="w-14 h-14 bg-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <div class="w-14 h-14 bg-brand-800 rounded-xl flex items-center justify-center mx-auto mb-4">
                     <i class="fa-solid fa-right-to-bracket text-3xl text-white"></i>
                 </div>
-                <h1 class="text-2xl font-bold text-gray-900">Selamat Datang</h1>
-                <p class="text-gray-500 text-sm mt-1">Masuk ke akun {{ $setting->nama_bem ?? 'Website BEM' }} Anda</p>
+                <h1 class="font-display text-2xl font-bold text-neutral-900">Selamat Datang</h1>
+                <p class="text-neutral-600 text-sm mt-1">Masuk ke akun {{ $setting->nama_bem ?? 'Website BEM' }} Anda</p>
             </div>
 
             @if($errors->any())
-                <div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+                <div role="alert" class="mb-4 px-4 py-3 bg-error-50 border border-error-100 text-error-700 rounded-control text-sm">
                     @foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach
                 </div>
             @endif
@@ -33,24 +34,24 @@
             <form method="POST" action="{{ route('login') }}" class="space-y-5">
                 @csrf
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
-                    <input type="email" name="email" value="{{ old('email') }}" required autofocus
-                           class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm"
+                    <label for="login-email" class="form-label">Email</label>
+                    <input id="login-email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                           class="form-input"
                            placeholder="nama@email.com">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
-                    <input type="password" name="password" required
-                           class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm"
-                           placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢">
+                    <label for="login-password" class="form-label">Kata sandi</label>
+                    <input id="login-password" type="password" name="password" required
+                           class="form-input"
+                           placeholder="Masukkan kata sandi">
                 </div>
                 <div class="flex items-center justify-between">
-                    <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-                        <input type="checkbox" name="remember" class="rounded border-gray-300 text-indigo-600">
+                    <label for="remember-me" class="flex items-center gap-2 text-sm text-neutral-600 cursor-pointer">
+                        <input id="remember-me" type="checkbox" name="remember" class="w-4 h-4 rounded border-neutral-300 accent-brand-800">
                         Ingat saya
                     </label>
                 </div>
-                <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-colors text-sm">
+                <button type="submit" class="btn-primary min-h-11 w-full">
                     Masuk
                 </button>
             </form>
@@ -60,17 +61,17 @@
                 <span class="text-xs text-gray-400">atau</span>
                 <div class="h-px bg-gray-200 flex-1"></div>
             </div>
-            <a href="{{ route('auth.google.redirect') }}" class="w-full inline-flex items-center justify-center gap-2 py-2.5 border border-gray-300 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50">
+            <a href="{{ route('auth.google.redirect') }}" class="btn-secondary min-h-11 w-full">
                 <i class="fa-brands fa-google text-xl text-red-500"></i>
                 Masuk dengan Google
             </a>
 
-            <p class="text-center text-sm text-gray-500 mt-6">
+            <p class="text-center text-sm text-neutral-600 mt-6">
                 Belum punya akun?
-                <a href="{{ route('register') }}" class="text-indigo-600 font-medium hover:text-indigo-700">Daftar sekarang</a>
+                <a href="{{ route('register') }}" class="text-brand-800 font-semibold hover:text-coral-600">Daftar sekarang</a>
             </p>
-            <p class="text-center text-sm text-gray-500 mt-2">
-                <a href="{{ route('portal.index') }}" class="text-amber-600 hover:text-amber-700">â† Kembali ke Portal Publik</a>
+            <p class="text-center text-sm text-neutral-600 mt-2">
+                <a href="{{ route('portal.index') }}" class="inline-flex items-center gap-2 text-amber-600 hover:text-amber-700"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>Kembali ke Portal Publik</a>
             </p>
         </div>
     </div>

@@ -478,12 +478,12 @@
                                 <div class="border-t border-black/5 my-1"></div>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
-                                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-bold transition-colors cursor-pointer"><i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Logout</button>
+                                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-bold transition-colors cursor-pointer"><i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Keluar</button>
                                 </form>
                             </div>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="nav-login">LOGIN</a>
+                        <a href="{{ route('login') }}" class="nav-login">Masuk</a>
                     @endauth
                 </nav>
 
@@ -505,7 +505,7 @@
                     <a @click="mobileOpen = false" href="{{ route('beranda') }}#kontak" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Kontak</a>
                     <div class="pt-2 mt-2 border-t border-white/10 space-y-1">
                         @auth
-                            <div class="px-4 py-2 text-sm font-bold text-[#FABA3B] border-b border-white/10 mb-2">Halo, {{ strtok(Auth::user()->name, ' ') }} 👋</div>
+                            <div class="px-4 py-2 text-sm font-bold text-[#FABA3B] border-b border-white/10 mb-2">Halo, {{ strtok(Auth::user()->name, ' ') }}</div>
                             <a href="{{ route('portal.profile') }}" class="block px-4 py-2.5 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300"><i class="fa-regular fa-id-badge w-5"></i> Profil Saya</a>
                             @if(Auth::user()->hasAnyRole(['super_admin', 'admin', 'kementerian', 'departemen']))
                                 <a href="{{ route('dashboard.index') }}" class="block px-4 py-2.5 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300"><i class="fa-solid fa-gauge w-5"></i> Dashboard Admin</a>
@@ -515,7 +515,7 @@
                                 <button type="submit" class="w-full block px-4 py-2.5 rounded-lg bg-red-500/20 text-red-300 text-left font-bold hover:bg-red-500 hover:text-white transition duration-300"><i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Logout</button>
                             </form>
                         @else
-                            <a href="{{ route('login') }}" class="block px-4 py-2.5 rounded-lg bg-[#FABA3B] text-[#252756] font-bold text-center shadow-lg shadow-[#E55836]/40 hover:bg-[#ffe08a] transition duration-300 mt-2">LOGIN</a>
+                            <a href="{{ route('login') }}" class="block px-4 py-2.5 rounded-lg bg-[#FABA3B] text-[#252756] font-bold text-center shadow-lg shadow-[#E55836]/40 hover:bg-[#ffe08a] transition duration-300 mt-2">Masuk</a>
                         @endauth
                     </div>
                 </nav>
