@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="min-h-screen bg-neutral-50 flex items-center justify-center p-4" x-data>
+<body class="auth-page min-h-screen bg-neutral-50 flex items-center justify-center p-4" x-data>
     <div class="w-full max-w-md">
         <!-- Card -->
         <div class="card p-6 sm:p-8 shadow-panel">

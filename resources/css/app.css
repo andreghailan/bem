@@ -5,6 +5,37 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Authentication pages always use the light visual system.
+   Dark mode remains available for the authenticated dashboard. */
+.auth-page {
+    color-scheme: light;
+    background: #f8fafc !important;
+    color: #192133;
+}
+
+.auth-page .card {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+    color: #192133;
+}
+
+.auth-page .form-label,
+.auth-page h1,
+.auth-page h2,
+.auth-page h3 {
+    color: #192133 !important;
+}
+
+.auth-page .form-input {
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+    color: #192133 !important;
+}
+
+.auth-page .form-input::placeholder {
+    color: #9ca3af !important;
+}
+
 @theme {
     --color-brand-50: #f5f6fb;
     --color-brand-100: #e9ebf5;
