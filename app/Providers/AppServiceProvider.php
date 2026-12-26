@@ -19,7 +19,9 @@ use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
 use App\Observers\DashboardFeatureObserver;
+use Illuminate\Foundation\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -36,6 +38,26 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $request = $this->app->make(\Illuminate\Http\Request::class);
+        // Keep generated links and Vite assets on the public proxy host.
+        $forwardedHost = $request->headers->get('X-Forwarded-Host');
+        $forwardedProto = $request->headers->get('X-Forwarded-Proto');
+        $host = $forwardedHost
+            ? trim(explode(',', $forwardedHost)[0])
+            : $request->getHttpHost();
+        $scheme = $forwardedProto
+            ? trim(explode(',', $forwardedProto)[0])
+            : $request->getScheme();
+
+        if ($host !== '') {
+            URL::forceRootUrl($scheme.'://'.$host);
+            URL::forceScheme($scheme);
+        }
+
+        $this->app->make(Vite::class)->createAssetPathsUsing(
+            fn (string $path): string => '/'.ltrim($path, '/')
+        );
+
         foreach ([
             Kementerian::class,
             Departemen::class,
