@@ -8,7 +8,7 @@
     @php
     $statCards = [
         ['label' => 'Kementerian', 'value' => $stats['total_kementerian'], 'icon' => 'fa-solid fa-building-columns', 'color' => 'bg-violet-50 text-violet-600'],
-        ['label' => 'Departemen', 'value' => $stats['total_departemen'], 'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', 'color' => 'bg-blue-50 text-blue-600'],
+        ['label' => 'Departemen', 'value' => $stats['total_departemen'], 'icon' => 'fa-solid fa-users', 'color' => 'bg-blue-50 text-blue-600'],
         ['label' => 'Total Proyek', 'value' => $stats['total_projects'], 'icon' => 'fa-solid fa-briefcase', 'color' => 'bg-emerald-50 text-emerald-600'],
         ['label' => 'Aspirasi Pending', 'value' => $stats['aspirasi_pending'], 'icon' => 'fa-solid fa-bullhorn', 'color' => 'bg-amber-50 text-amber-600'],
     ];
@@ -19,9 +19,7 @@
         <div class="flex items-center justify-between mb-3">
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ $card['label'] }}</p>
             <div class="w-9 h-9 {{ $card['color'] }} rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $card['icon'] }}"/>
-                </svg>
+                <i class="{{ $card['icon'] }} text-lg" aria-hidden="true"></i>
             </div>
         </div>
         <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ number_format($card['value']) }}</p>

@@ -9,7 +9,7 @@
         <div class="flex flex-col lg:flex-row gap-6 p-6">
             <!-- Image Preview -->
             <div class="flex-shrink-0">
-                <img :src="thumbnail" alt="preview" class="w-full lg:w-80 h-auto aspect-square object-cover rounded-xl shadow-lg border border-gray-200">
+                <img :src="thumbnail" alt="preview" class="w-full lg:w-80 h-auto aspect-square object-contain rounded-xl shadow-lg border border-gray-200 bg-gray-50">
             </div>
             
             <!-- Info Preview -->

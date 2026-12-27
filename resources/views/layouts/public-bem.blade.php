@@ -441,13 +441,13 @@
     </style>
     @stack('styles')
 </head>
-<body x-data="{ mobileOpen: false, navSolid: false }" @scroll.window="navSolid = window.scrollY > 24" @keydown.escape.window="mobileOpen = false" class="antialiased bg-white text-neutral-900 relative font-sans">
+<body class="antialiased bg-white text-neutral-900 relative font-sans">
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     
     <!-- Header/Navbar -->
     <header class="fixed top-0 inset-x-0 z-50 pt-3 transition-all duration-300">
         <div class="section-wrap">
-            <div class="h-16 px-4 md:px-6 flex items-center justify-between nav-shell" :class="{ 'nav-shell--solid': navSolid }">
+            <div class="h-16 px-4 md:px-6 flex items-center justify-between nav-shell">
                 <a href="{{ route('beranda') }}#beranda" class="flex items-center gap-3 shrink-0">
                     <img src="{{ $setting?->logo ? asset('storage/' . $setting->logo) : asset('bem.png') }}" alt="Logo BEM" class="w-10 h-10 rounded-xl object-contain border border-white/20 shadow-sm bg-white p-1">
                     <div>
@@ -487,22 +487,22 @@
                     @endauth
                 </nav>
 
-                <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()" :aria-label="mobileOpen ? 'Tutup navigasi' : 'Buka navigasi'" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/20 bg-[#252756]/80 text-white backdrop-blur shadow-lg">
-                    <i class="fa-solid fa-bars" x-show="!mobileOpen"></i>
-                    <i class="fa-solid fa-xmark" x-show="mobileOpen"></i>
+                <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-label="Buka navigasi" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/20 bg-[#252756]/80 text-white backdrop-blur shadow-lg">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    <i class="fa-solid fa-xmark" aria-hidden="true" hidden></i>
                 </button>
             </div>
 
-            <div id="mobile-nav" x-show="mobileOpen" x-cloak class="lg:hidden pb-4" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2">
+            <div id="mobile-nav" hidden class="lg:hidden pb-4">
                 <nav aria-label="Navigasi mobile" class="mt-2 p-3 rounded-2xl border border-white/10 bg-[#252756]/95 backdrop-blur-xl space-y-1 text-sm text-white shadow-2xl">
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#beranda" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Beranda</a>
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#tentang" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Profil</a>
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#berita" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Berita</a>
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#artikel" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Artikel</a>
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#program-kerja" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Informasi</a>
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#layanan" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Layanan</a>
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#galeri" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Galeri</a>
-                    <a @click="mobileOpen = false" href="{{ route('beranda') }}#kontak" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Kontak</a>
+                    <a href="{{ route('beranda') }}#beranda" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Beranda</a>
+                    <a href="{{ route('beranda') }}#tentang" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Profil</a>
+                    <a href="{{ route('beranda') }}#berita" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Berita</a>
+                    <a href="{{ route('beranda') }}#artikel" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Artikel</a>
+                    <a href="{{ route('beranda') }}#program-kerja" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Informasi</a>
+                    <a href="{{ route('beranda') }}#layanan" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Layanan</a>
+                    <a href="{{ route('beranda') }}#galeri" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Galeri</a>
+                    <a href="{{ route('beranda') }}#kontak" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Kontak</a>
                     <div class="pt-2 mt-2 border-t border-white/10 space-y-1">
                         @auth
                             <div class="px-4 py-2 text-sm font-bold text-[#FABA3B] border-b border-white/10 mb-2">Halo, {{ strtok(Auth::user()->name, ' ') }}</div>
@@ -579,6 +579,37 @@
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            if (mobileNavToggle && mobileNav) {
+                const [menuIcon, closeIcon] = mobileNavToggle.querySelectorAll('i');
+                const setMobileNavOpen = (isOpen) => {
+                    mobileNav.hidden = !isOpen;
+                    mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+                    mobileNavToggle.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+                    menuIcon.hidden = isOpen;
+                    closeIcon.hidden = !isOpen;
+                };
+
+                mobileNavToggle.addEventListener('click', () => {
+                    setMobileNavOpen(mobileNav.hidden);
+                });
+                mobileNav.addEventListener('click', (event) => {
+                    if (event.target.closest('a')) setMobileNavOpen(false);
+                });
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape') setMobileNavOpen(false);
+                });
+            }
+
+            const navShell = document.querySelector('.nav-shell');
+            const updateNavOnScroll = () => {
+                navShell?.classList.toggle('nav-shell--solid', window.scrollY > 24);
+            };
+            window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+            updateNavOnScroll();
+
             if (window.AOS) {
                 AOS.init({
                     duration: 520,

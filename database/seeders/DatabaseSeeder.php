@@ -111,7 +111,7 @@ class DatabaseSeeder extends Seeder
         $publicUser->syncRoles(['public']);
 
         $samples = [
-            ['title' => 'Perbaikan Jalan Rusak di Jalan Sudirman', 'body' => 'Jalan di depan kantor saya sudah rusak parah selama 3 bulan. Banyak pengendara motor yang jatuh karena lubang yang cukup besar. Mohon segera diperbaiki.', 'status' => 'in_progress', 'tags' => ['infrastruktur', 'jalan']],
+            ['title' => 'Perbaikan Jalan Rusak di Jalan Sudirman', 'body' => 'Jalan di depan kantor saya sudah rusak parah selama 3 bulan. Banyak pengendara motor yang jatuh karena lubang yang cukup besar. Mohon segera diperbarui.', 'status' => 'in_progress', 'tags' => ['infrastruktur', 'jalan']],
             ['title' => 'Permohonan Penambahan Lampu Penerangan Jalan', 'body' => 'Kawasan perumahan kami sangat gelap di malam hari sejak awal tahun. Ini sangat membahayakan keamanan warga.', 'status' => 'pending', 'tags' => ['penerangan', 'keamanan']],
             ['title' => 'Aspirasi Peningkatan Layanan Kesehatan Puskesmas', 'body' => 'Antrian di puskesmas sangat panjang. Mohon penambahan tenaga medis dan digitalisasi sistem antrian.', 'status' => 'resolved', 'tags' => ['kesehatan', 'pelayanan-publik']],
         ];

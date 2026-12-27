@@ -4,12 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
-    <title><?php echo $__env->yieldContent('title', ($setting->nama_bem ?? 'Website BEM')); ?></title>
-    <meta name="description" content="<?php echo $__env->yieldContent('meta_description', ($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.')); ?>">
+    <title><?php echo $__env->yieldContent('title', 'Beranda'); ?> &mdash; <?php echo e($setting->nama_bem ?? 'Website BEM'); ?></title>
+    <meta name="description" content="<?php echo $__env->yieldContent('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152)); ?>">
+    <meta name="theme-color" content="#252756">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="<?php echo e($setting->nama_bem ?? 'Website BEM'); ?>">
+    <meta property="og:title" content="<?php echo $__env->yieldContent('title', 'Beranda'); ?> &mdash; <?php echo e($setting->nama_bem ?? 'Website BEM'); ?>">
+    <meta property="og:description" content="<?php echo $__env->yieldContent('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152)); ?>">
+    <meta property="og:url" content="<?php echo e(request()->url()); ?>">
+    <meta property="og:image" content="<?php echo e($setting?->logo ? asset('storage/' . $setting->logo) : asset('favicon.ico')); ?>">
+    <meta property="og:image:alt" content="Logo <?php echo e($setting->nama_bem ?? 'Badan Eksekutif Mahasiswa'); ?>">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<?php echo $__env->yieldContent('title', 'Beranda'); ?> &mdash; <?php echo e($setting->nama_bem ?? 'Website BEM'); ?>">
+    <meta name="twitter:description" content="<?php echo $__env->yieldContent('meta_description', \Illuminate\Support\Str::limit(strip_tags($setting->visi ?? 'Website resmi Badan Eksekutif Mahasiswa.'), 152)); ?>">
+    <link rel="icon" href="<?php echo e(asset('favicon.ico')); ?>" sizes="any">
+    <?php echo $__env->yieldPushContent('meta'); ?>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -19,68 +33,78 @@
 
     <style>
         :root {
-            --navy: #1f2b3c;
-            --indigo: #2f3e54;
-            --gold: #f2c94c;
-            --orange: #ff8c3a;
-            --coral: #ff5a3c;
+            --navy: var(--color-brand-900);
+            --indigo: var(--color-brand-800);
+            --gold: var(--color-gold-500);
+            --orange: var(--color-coral-400);
+            --coral: var(--color-coral-500);
             --pastel-mint: #8ef6d8;
             --pastel-peach: #ffd8b6;
-            --color-primary: <?php echo e(($setting->warna_primer ?? null) ?? 'var(--indigo)'); ?>;
-            --color-secondary: <?php echo e(($setting->warna_sekunder ?? null) ?? 'var(--gold)'); ?>;
-            --font-display: 'Montserrat', sans-serif;
-            --font-body: 'Montserrat', sans-serif;
-            --font-alt: 'Plus Jakarta Sans', sans-serif;
-                --ink: #1f2b3c;
-            --muted: #70759a;
-            --card: #ffffffe6;
-            --stroke: #2f3e541f;
+            --color-primary: <?php echo e($setting->warna_primer ?? 'var(--color-brand-800)'); ?>;
+            --color-secondary: <?php echo e($setting->warna_sekunder ?? 'var(--color-gold-500)'); ?>;
+            --ink: var(--color-neutral-900);
+            --muted: var(--color-neutral-600);
+            --card: rgb(255 255 255 / 92%);
+            --stroke: var(--color-neutral-200);
         }
 
         body {
-            font-family: var(--font-body);
+            font-family: var(--font-sans);
             color: var(--ink);
             margin: 0;
-            min-width: 100%;
-            overflow-x: hidden;
-            background: #fcfdff;
-        }
-
-        /* Accessibility: clear focus styles and visible focus ring */
-        :focus { outline: none; }
-        :focus-visible {
-            outline: 3px solid #4285f4fa;
-            outline-offset: 3px;
-            border-radius: 6px;
+            background: var(--surface-page);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
         /* Micro animations */
         .micro-anim { transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s; }
         .micro-anim:hover { transform: translateY(-3px) scale(1.01); }
         .micro-anim:active { transform: translateY(-1px) scale(.997); }
-
-        /* Respect user pref for reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            border: 1px solid #2f3e541f;
+        .gallery-tile { transition: transform 220ms var(--ease-standard), box-shadow 220ms var(--ease-standard); }
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .gallery-tile:hover { transform: translateY(-3px); }
         }
 
         /* Improved contrast helper */
         .high-contrast { color: #07102a; }
 
         html {
-            border: 1px solid #2f3e541a;
             padding: 0;
             width: 100%;
-            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        main section[id],
+        footer[id] {
+            scroll-margin-top: 6rem;
+        }
+
+        main {
+            overflow-x: clip;
+        }
+
+        main section h2.font-display:not(#hero-heading):not(.section-title) {
+            font-size: clamp(2.25rem, 5vw, 4.5rem);
+            line-height: 1.08;
         }
 
         .font-display {
             font-family: var(--font-display);
             letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+
+        p,
+        li,
+        dd,
+        dt {
+            text-wrap: pretty;
         }
 
         .section-wrap {
-            border: 1px solid #2f3e541f;
             margin: 0 auto;
             padding-left: 1rem;
             padding-right: 1rem;
@@ -267,7 +291,6 @@
         .marquee-wrap:hover .marquee-track {
             animation-play-state: paused;
         }
-            background: #1f2b3c99;
         @keyframes marquee {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
@@ -308,51 +331,132 @@
         }
 
         .nav-shell {
-            background: #1f2b3c99;
-            border: 1px solid #0f13330f;
-            box-shadow: 0 18px 40px #0b13332e;
-            border-radius: 12px;
-            backdrop-filter: blur(8px);
+            background: rgb(21 22 48 / 72%);
+            border: 1px solid rgb(255 255 255 / 12%);
+            box-shadow: 0 12px 32px rgb(21 22 48 / 18%);
+            border-radius: 1.25rem;
+            backdrop-filter: blur(16px) saturate(140%);
+            transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .nav-shell--solid {
+            background: rgb(21 22 48 / 96%);
+            border-color: rgb(255 255 255 / 18%);
+            box-shadow: 0 16px 38px rgb(21 22 48 / 24%);
         }
 
         .nav-link {
-            color: #f4f7ff;
-            font-size: .78rem;
+            position: relative;
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            color: rgb(255 255 255 / 78%);
+            font-size: .76rem;
             font-weight: 700;
             letter-spacing: .01em;
+            transition: color 180ms ease;
         }
 
-        .nav-link:hover {
-            color: var(--gold);
+        .nav-link::after {
+            position: absolute;
+            right: 0;
+            bottom: 5px;
+            left: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--gold);
+            content: '';
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 180ms ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.is-active {
+            color: #ffffff;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            transform: scaleX(1);
         }
 
         .nav-login {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
             background: var(--gold);
             color: var(--navy);
             font-size: .72rem;
             font-weight: 800;
             padding: .5rem 1.05rem;
-            border-radius: .6rem;
-            box-shadow: 0 8px 20px #f2c94c29;
+            border-radius: .75rem;
+            box-shadow: 0 8px 20px rgb(250 186 59 / 16%);
+            transition: transform 180ms ease, background-color 180ms ease;
         }
+
+        .nav-login:hover {
+            background: var(--color-gold-300);
+            transform: translateY(-1px);
+        }
+
+        .skip-link {
+            position: fixed;
+            top: .75rem;
+            left: .75rem;
+            z-index: 100;
+            transform: translateY(-160%);
+            border-radius: .75rem;
+            background: white;
+            color: var(--navy);
+            padding: .75rem 1rem;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgb(21 22 48 / 18%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1023px) {
+            .nav-shell {
+                border-radius: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track,
+            .parallax > use,
+            .blob--soft {
+                animation: none !important;
+            }
+
+            .stagger-grid > * {
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
     </style>
     <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
-<body x-data="{ mobileOpen: false, navSolid: false }" @scroll.window="navSolid = window.scrollY > 24" class="antialiased bg-white text-slate-800 relative font-sans">
+<body class="antialiased bg-white text-neutral-900 relative font-sans">
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     
     <!-- Header/Navbar -->
-    <header class="fixed top-0 inset-x-0 z-50 pt-4 transition-all duration-300">
+    <header class="fixed top-0 inset-x-0 z-50 pt-3 transition-all duration-300">
         <div class="section-wrap">
             <div class="h-16 px-4 md:px-6 flex items-center justify-between nav-shell">
                 <a href="<?php echo e(route('beranda')); ?>#beranda" class="flex items-center gap-3 shrink-0">
-                    <img src="<?php echo e(asset('storage/bem/settings/aIORlyuAEMoPbvzwqoPZtDYqa9fZxML06ack1lke.png')); ?>" alt="Logo BEM" class="w-8 h-8 rounded-md object-cover border border-[#f2d8ba]/50 shadow-sm bg-white">                    
+                    <img src="<?php echo e($setting?->logo ? asset('storage/' . $setting->logo) : asset('bem.png')); ?>" alt="Logo BEM" class="w-10 h-10 rounded-xl object-contain border border-white/20 shadow-sm bg-white p-1">
                     <div>
                         <p class="font-bold text-[11px] md:text-xs text-[#fff6eb] leading-none"><?php echo e($setting->nama_bem ?? 'BEM Kabinet NawaSena'); ?></p>
                         <p class="text-[10px] text-[#efd7c0] mt-1 leading-none"><?php echo e($setting->periode ?? 'Periode Kepengurusan'); ?></p>
                     </div>
                 </a>
 
-                <nav class="hidden md:flex items-center gap-5">
+                <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-4">
                     <a href="<?php echo e(route('beranda')); ?>#beranda" class="nav-link">Beranda</a>
                     <a href="<?php echo e(route('beranda')); ?>#tentang" class="nav-link">Profil</a>
                     <a href="<?php echo e(route('beranda')); ?>#berita" class="nav-link">Berita</a>
@@ -374,34 +478,34 @@
                                 <div class="border-t border-black/5 my-1"></div>
                                 <form method="POST" action="<?php echo e(route('logout')); ?>">
                                     <?php echo csrf_field(); ?>
-                                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-bold transition-colors cursor-pointer"><i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Logout</button>
+                                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-bold transition-colors cursor-pointer"><i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Keluar</button>
                                 </form>
                             </div>
                         </div>
                     <?php else: ?>
-                        <a href="<?php echo e(route('login')); ?>" class="nav-login">LOGIN</a>
+                        <a href="<?php echo e(route('login')); ?>" class="nav-login">Masuk</a>
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </nav>
 
-                <button @click="mobileOpen = !mobileOpen" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/20 bg-[#252756]/80 text-white backdrop-blur shadow-lg">
-                    <i class="fa-solid fa-bars" x-show="!mobileOpen"></i>
-                    <i class="fa-solid fa-xmark" x-show="mobileOpen"></i>
+                <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-label="Buka navigasi" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/20 bg-[#252756]/80 text-white backdrop-blur shadow-lg">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    <i class="fa-solid fa-xmark" aria-hidden="true" hidden></i>
                 </button>
             </div>
 
-            <div x-show="mobileOpen" x-cloak class="md:hidden pb-4" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2">
-                <div class="mt-2 p-3 rounded-xl border border-white/10 bg-[#252756]/95 backdrop-blur-xl space-y-1 text-sm text-white shadow-2xl">
-                    <a href="<?php echo e(route('beranda')); ?>#beranda" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Beranda</a>
-                    <a href="<?php echo e(route('beranda')); ?>#tentang" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Profil</a>
-                    <a href="<?php echo e(route('beranda')); ?>#berita" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Berita</a>
-                    <a href="<?php echo e(route('beranda')); ?>#artikel" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Artikel</a>
-                    <a href="<?php echo e(route('beranda')); ?>#program-kerja" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Informasi</a>
-                    <a href="<?php echo e(route('beranda')); ?>#layanan" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Layanan</a>
-                    <a href="<?php echo e(route('beranda')); ?>#galeri" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Galeri</a>
-                    <a href="<?php echo e(route('beranda')); ?>#kontak" class="block px-4 py-2.5 rounded-lg hover:bg-[#E55836] hover:text-white font-medium transition duration-300">Kontak</a>
+            <div id="mobile-nav" hidden class="lg:hidden pb-4">
+                <nav aria-label="Navigasi mobile" class="mt-2 p-3 rounded-2xl border border-white/10 bg-[#252756]/95 backdrop-blur-xl space-y-1 text-sm text-white shadow-2xl">
+                    <a href="<?php echo e(route('beranda')); ?>#beranda" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Beranda</a>
+                    <a href="<?php echo e(route('beranda')); ?>#tentang" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Profil</a>
+                    <a href="<?php echo e(route('beranda')); ?>#berita" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Berita</a>
+                    <a href="<?php echo e(route('beranda')); ?>#artikel" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Artikel</a>
+                    <a href="<?php echo e(route('beranda')); ?>#program-kerja" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Informasi</a>
+                    <a href="<?php echo e(route('beranda')); ?>#layanan" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Layanan</a>
+                    <a href="<?php echo e(route('beranda')); ?>#galeri" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Galeri</a>
+                    <a href="<?php echo e(route('beranda')); ?>#kontak" class="block px-4 py-3 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300">Kontak</a>
                     <div class="pt-2 mt-2 border-t border-white/10 space-y-1">
                         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->check()): ?>
-                            <div class="px-4 py-2 text-sm font-bold text-[#FABA3B] border-b border-white/10 mb-2">Halo, <?php echo e(strtok(Auth::user()->name, ' ')); ?> 👋</div>
+                            <div class="px-4 py-2 text-sm font-bold text-[#FABA3B] border-b border-white/10 mb-2">Halo, <?php echo e(strtok(Auth::user()->name, ' ')); ?></div>
                             <a href="<?php echo e(route('portal.profile')); ?>" class="block px-4 py-2.5 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300"><i class="fa-regular fa-id-badge w-5"></i> Profil Saya</a>
                             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::user()->hasAnyRole(['super_admin', 'admin', 'kementerian', 'departemen'])): ?>
                                 <a href="<?php echo e(route('dashboard.index')); ?>" class="block px-4 py-2.5 rounded-lg hover:bg-white/10 hover:text-[#FABA3B] font-medium transition duration-300"><i class="fa-solid fa-gauge w-5"></i> Dashboard Admin</a>
@@ -411,24 +515,24 @@
                                 <button type="submit" class="w-full block px-4 py-2.5 rounded-lg bg-red-500/20 text-red-300 text-left font-bold hover:bg-red-500 hover:text-white transition duration-300"><i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Logout</button>
                             </form>
                         <?php else: ?>
-                            <a href="<?php echo e(route('login')); ?>" class="block px-4 py-2.5 rounded-lg bg-[#FABA3B] text-[#252756] font-bold text-center shadow-lg shadow-[#E55836]/40 hover:bg-[#ffe08a] transition duration-300 mt-2">LOGIN</a>
+                            <a href="<?php echo e(route('login')); ?>" class="block px-4 py-2.5 rounded-lg bg-[#FABA3B] text-[#252756] font-bold text-center shadow-lg shadow-[#E55836]/40 hover:bg-[#ffe08a] transition duration-300 mt-2">Masuk</a>
                         <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </div>
-                </div>
+                </nav>
             </div>
         </div>
     </header>
 
-    <main class="<?php echo e(request()->routeIs('beranda', 'portal.*') ? '' : 'pt-16'); ?>">
+    <main id="main-content" class="<?php echo e(request()->routeIs('beranda', 'portal.*') ? '' : 'pt-16'); ?>">
         <?php echo $__env->yieldContent('content'); ?>
     </main>
 
-    <footer id="kontak" class="relative border-t border-white/10" style="background: #252756;">
+    <footer id="kontak" class="relative border-t border-white/10" style="background: var(--color-brand-800);">
         <div class="section-wrap py-12 md:py-16 grid lg:grid-cols-12 gap-10 items-start relative overflow-hidden">
             <div class="absolute top-0 right-0 w-80 h-80 opacity-[0.04] rounded-full blur-3xl pointer-events-none" style="background: #ffe08a;"></div>
             
             <div class="lg:col-span-3 flex items-start gap-4 relative z-10">
-                <img src="<?php echo e($setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/140x140/png'); ?>" alt="Logo BEM" class="w-24 h-24 object-contain">
+                <img src="<?php echo e($setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/140x140/png'); ?>" alt="Logo BEM" loading="lazy" decoding="async" class="w-24 h-24 object-contain">
                 <div>
                     <h3 class="font-display text-3xl text-white leading-none font-black"><?php echo e($setting->nama_bem ?? 'BEM Kabinet NawaSena'); ?></h3>
                     <p class="text-xs text-[#ffe08a] mt-2 font-bold uppercase tracking-wide">Periode <?php echo e($setting->periode ?? '2026/2027'); ?></p>
@@ -463,7 +567,7 @@
             </div>
         </div>
 
-        <div class="bg-[#1f2b3c]/80 border-t border-white/10">
+        <div class="bg-brand-900/80 border-t border-white/10">
             <div class="section-wrap py-6">
                 <p class="text-xs text-white/70 text-center font-medium">Copyright All Rights Reserved © <?php echo e(date('Y')); ?> - Departemen Media Informasi <?php echo e($setting->nama_bem ?? 'BEM Kabinet NawaSena'); ?> | STT NURUL FIKRI</p>
             </div>
@@ -472,21 +576,86 @@
 
     <?php echo $__env->yieldPushContent('scripts'); ?>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            AOS.init({ duration: 650, once: true, offset: 80 });
+            const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            if (mobileNavToggle && mobileNav) {
+                const [menuIcon, closeIcon] = mobileNavToggle.querySelectorAll('i');
+                const setMobileNavOpen = (isOpen) => {
+                    mobileNav.hidden = !isOpen;
+                    mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+                    mobileNavToggle.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+                    menuIcon.hidden = isOpen;
+                    closeIcon.hidden = !isOpen;
+                };
+
+                mobileNavToggle.addEventListener('click', () => {
+                    setMobileNavOpen(mobileNav.hidden);
+                });
+                mobileNav.addEventListener('click', (event) => {
+                    if (event.target.closest('a')) setMobileNavOpen(false);
+                });
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape') setMobileNavOpen(false);
+                });
+            }
+
+            const navShell = document.querySelector('.nav-shell');
+            const updateNavOnScroll = () => {
+                navShell?.classList.toggle('nav-shell--solid', window.scrollY > 24);
+            };
+            window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+            updateNavOnScroll();
+
+            if (window.AOS) {
+                AOS.init({
+                    duration: 520,
+                    easing: 'ease-out-cubic',
+                    once: true,
+                    offset: 64,
+                    disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                });
+                document.body.classList.add('aos-ready');
+            }
+
+            const navLinks = Array.from(document.querySelectorAll('.nav-link[href*="#"]'));
+            const observedSections = navLinks
+                .map((link) => {
+                    const targetUrl = new URL(link.href, window.location.href);
+                    return targetUrl.pathname === window.location.pathname
+                        ? document.getElementById(targetUrl.hash.slice(1))
+                        : null;
+                })
+                .filter(Boolean);
+
+            if ('IntersectionObserver' in window && observedSections.length) {
+                const observer = new IntersectionObserver((entries) => {
+                    const visibleSection = entries
+                        .filter((entry) => entry.isIntersecting)
+                        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+                    if (!visibleSection) return;
+
+                    navLinks.forEach((link) => {
+                        const targetUrl = new URL(link.href, window.location.href);
+                        const isActive = targetUrl.hash === `#${visibleSection.target.id}`;
+                        link.classList.toggle('is-active', isActive);
+                        if (isActive) {
+                            link.setAttribute('aria-current', 'location');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -65% 0px' });
+
+                observedSections.forEach((section) => observer.observe(section));
+            }
         });
     </script>
     
-    <!-- Global Cinematic Film Grain / Noise Texture Overlay -->
-    <svg class="pointer-events-none fixed inset-0 w-full h-full z-[9999] opacity-[0.04]" style="mix-blend-mode: multiply;">
-        <filter id="globalNoise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
-        </filter>
-        <rect width="100%" height="100%" filter="url(#globalNoise)"/>
-    </svg>
 </body>
 </html>
 

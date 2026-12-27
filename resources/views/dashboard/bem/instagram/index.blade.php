@@ -30,7 +30,9 @@
                 <tr class="hover:bg-gray-50 transition">
                     <!-- Thumbnail -->
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <img src="{{ $item->thumbnail_url }}" alt="{{ $item->caption }}" class="w-16 h-20 object-cover rounded-md">
+                        <div class="w-16 h-20 rounded-md bg-gray-100 flex items-center justify-center overflow-hidden">
+                            <img src="{{ $item->display_thumbnail_url }}" alt="{{ $item->caption }}" class="max-w-full max-h-full w-auto h-auto object-contain rounded-md">
+                        </div>
                     </td>
                     
                     <!-- Caption -->

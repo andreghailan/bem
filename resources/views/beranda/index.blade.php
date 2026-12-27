@@ -108,6 +108,27 @@
             0% { transform: translate3d(-90px,0,0); }
             100% { transform: translate3d(85px,0,0); }
         }
+        .portrait-card {
+            transform: perspective(900px) rotateX(0) rotateY(0) rotateZ(0);
+            transform-style: preserve-3d;
+            transition: transform 450ms cubic-bezier(.2,.8,.2,1);
+        }
+        .portrait-stack:hover .portrait-card--left,
+        .portrait-stack:focus-within .portrait-card--left,
+        .portrait-stack.is-spread .portrait-card--left {
+            transform: perspective(900px) translateX(-6px) rotateY(-5deg) rotateX(2deg) rotateZ(-1deg) scale(.98);
+        }
+        .portrait-stack:hover .portrait-card--right,
+        .portrait-stack:focus-within .portrait-card--right,
+        .portrait-stack.is-spread .portrait-card--right {
+            transform: perspective(900px) translateX(6px) rotateY(5deg) rotateX(2deg) rotateZ(1deg) scale(.98);
+        }
+        .portrait-stack:hover .portrait-control,
+        .portrait-stack:focus-within .portrait-control,
+        .portrait-stack.is-spread .portrait-control { z-index: 20; }
+        @media (prefers-reduced-motion: reduce) {
+            .portrait-card { transition: none; }
+        }
     </style>
 </section>
 
@@ -116,18 +137,18 @@
     <div class="rounded-[2.5rem] p-8 md:p-12 border border-white/10 shadow-2xl backdrop-blur-xl bg-[#252756]/90 relative overflow-hidden z-10" data-aos="fade-up">
         <div class="absolute top-0 right-0 w-80 h-80 opacity-[0.08] rounded-full blur-3xl" style="background: #FABA3B;"></div>
         
-        <p class="section-kicker text-center relative mb-6">👥 Kepemimpinan BEM</p>
+        <p class="section-kicker text-center relative mb-6"><i class="fa-solid fa-people-group mr-2" aria-hidden="true"></i>Kepemimpinan BEM</p>
         <h2 class="font-display text-center text-white text-5xl md:text-7xl font-black leading-tight" data-aos="fade-up">Pimpinan<span class="text-[#ffe08a]"> Organisasi</span></h2>
 
         <div class="relative grid lg:grid-cols-[1fr_1.15fr_1fr] gap-8 lg:gap-6 items-center mt-12">
             <article class="text-center lg:text-right group relative z-10" data-aos="fade-right">
                 <div class="inline-block px-3 py-1 rounded-full bg-[#ff8c3a]/20 text-[#ff8c3a] text-xs font-bold uppercase tracking-widest mb-3">Presiden Mahasiswa</div>
                 <h3 class="mt-3 text-3xl md:text-4xl font-black text-white group-hover:text-[#ffe08a] transition" style="text-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 20px rgba(255,224,138,0.3);">{{ $setting->nama_presma ?? 'Nama Presma' }}</h3>
-                <p class="text-sm text-white/70 mt-2 font-medium">{{ $setting->nim_presma ?? '-' }}</p>
+                <p class="text-sm text-white/70 mt-2 font-medium">{{ $setting->prodi_presma ?? '-' }}</p>
                 <p class="text-sm text-white/80 mt-5 leading-relaxed">Mengarahkan gerak strategis organisasi untuk memastikan tiap program kerja menghasilkan dampak nyata dan terukur bagi mahasiswa.</p>
             </article>
 
-            <div class="relative mx-auto w-full max-w-xl h-[380px] z-10">
+            <div class="portrait-stack relative mx-auto grid w-full max-w-[30rem] grid-cols-2 items-end gap-3 z-10" x-data="{ spread: false }" :class="{ 'is-spread': spread }">
                 <!-- Glow effect -->
                 <div class="absolute -inset-8 rounded-full opacity-25 blur-3xl -z-10" style="background: rgba(250,186,59,0.18);"></div>
                 
@@ -151,7 +172,7 @@
             <article class="text-center lg:text-left group relative z-10" data-aos="fade-left">
                 <div class="inline-block px-3 py-1 rounded-full bg-[#ffe08a]/20 text-[#ffe08a] text-xs font-bold uppercase tracking-widest mb-3">Wakil Presiden Mahasiswa</div>
                 <h3 class="mt-3 text-3xl md:text-4xl font-black text-white group-hover:text-[#ffe08a] transition" style="text-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 20px rgba(255,224,138,0.3);">{{ $setting->nama_wapresma ?? 'Nama Wapresma' }}</h3>
-                <p class="text-sm text-white/70 mt-2 font-medium">{{ $setting->nim_wapresma ?? '-' }}</p>
+                <p class="text-sm text-white/70 mt-2 font-medium">{{ $setting->prodi_wapresma ?? '-' }}</p>
                 <p class="text-sm text-white/80 mt-5 leading-relaxed">Memastikan sinkronisasi lintas departemen, menjaga ritme eksekusi kabinet, dan memperkuat koordinasi layanan mahasiswa secara berkelanjutan.</p>
             </article>
         </div>
@@ -440,7 +461,7 @@
 
                     <!-- Image - Portrait 4:5 -->
                     <a href="{{ $post->link_post }}" target="_blank" rel="noopener" class="block overflow-hidden flex-shrink-0 bg-[#252756] relative group/image">
-                        <img src="{{ $post->thumbnail_url ?: 'https://placehold.co/1080x1350/png' }}" alt="Instagram post" class="w-full aspect-[4/5] object-cover group-hover/image:scale-110 transition duration-500 brightness-75 group-hover/image:brightness-100">
+                        <img src="{{ $post->display_thumbnail_url ?: 'https://placehold.co/1080x1350/png' }}" alt="{{ \Illuminate\Support\Str::limit(strip_tags($post->caption ?: 'Kiriman Instagram BEM'), 100) }}" loading="lazy" decoding="async" class="w-full aspect-[4/5] object-contain transition duration-500 brightness-75 group-hover/image:brightness-100">
                         <div class="absolute inset-0 bg-[#252756]/70 opacity-0 group-hover/image:opacity-100 transition duration-500 flex items-center justify-center">
                             <i class="fa-brands fa-instagram text-4xl text-white" aria-hidden="true"></i>
                         </div>
@@ -608,7 +629,6 @@
                             <h3 class="font-black text-lg mt-5 text-[#252756] group-hover:text-[#E55836] transition">{{ $item->nama }}</h3>
                             <p class="text-sm text-[#252756]/90 font-semibold mt-1">{{ $item->jabatan }}</p>
                             <p class="text-xs text-[#252756]/80 mt-2">{{ $item->departemen ?? 'Pengurus Inti' }}</p>
-                            <p class="text-xs text-[#E55836] mt-2 font-mono font-bold">{{ $item->nim }}</p>
                         </article>
                     @endforeach
                 </div>
@@ -621,7 +641,7 @@
     <div class="rounded-[2.5rem] border border-black/5 shadow-2xl bg-white p-8 md:p-12 relative overflow-hidden z-10">
         <div class="absolute inset-0 opacity-[0.12] z-0" style="background-image: url('{{ asset('images/pattern-bg.jpg') }}'); background-repeat: repeat; background-size: 350px;"></div>
         <div class="mb-8 relative z-10" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#252756] text-xs font-bold uppercase tracking-widest mb-4">📅 Jadwal Kegiatan</p>
+            <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#252756] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-regular fa-calendar-days mr-2" aria-hidden="true"></i>Jadwal Kegiatan</p>
             <h2 class="font-display text-5xl md:text-7xl text-[#252756] font-black leading-tight">Kalender<span class="text-[#E55836]"> Kegiatan</span></h2>
         </div>
         <div id="calendar" class="mt-8 relative z-10 [&_.fc]:border-0 [&_.fc-toolbar-title]:text-[#252756] [&_.fc-button-primary]:bg-[#FABA3B] [&_.fc-button-primary]:border-transparent [&_.fc-button-primary]:text-[#252756] [&_.fc-button-primary:hover]:bg-[#ffe08a] [&_.fc-button-primary:hover]:text-[#252756] [&_.fc-button-primary:hover]:shadow-lg [&_.fc-button-primary:hover]:shadow-[#E55836]/40 [&_.fc-button-primary.fc-button-active]:bg-[#E55836] [&_.fc-button-primary.fc-button-active]:text-white [&_.fc-button-primary.fc-button-active]:shadow-lg [&_.fc-button-primary.fc-button-active]:shadow-[#E55836]/50 [&_.fc-daygrid-day]:border-black/5 [&_.fc-daygrid-day.fc-day-other]:bg-black/5 [&_.fc-daygrid-day.fc-day-today]:bg-[#FABA3B]/15 [&_.fc-col-header-cell]:border-black/5 [&_.fc-col-header-cell]:bg-black/5 [&_.fc-col-header-cell]:text-[#252756] [&_.fc-col-header-cell-cushion]:text-[#252756] [&_.fc-daygrid-day-number]:text-[#252756] [&_.fc-event]:bg-[#FABA3B] [&_.fc-event]:border-[#FABA3B] [&_.fc-event-title]:font-bold [&_.fc-event-title]:text-[#252756]"></div>

@@ -32,16 +32,16 @@
                 <input type="text" name="nama_presma" value="{{ old('nama_presma', $setting->nama_presma ?? '') }}" class="form-input">
             </div>
             <div>
-                <label class="form-label">NIM Presma</label>
-                <input type="text" name="nim_presma" value="{{ old('nim_presma', $setting->nim_presma ?? '') }}" class="form-input">
+                <label class="form-label">Program Studi Presma</label>
+                <input type="text" name="prodi_presma" value="{{ old('prodi_presma', $setting->prodi_presma ?? '') }}" class="form-input">
             </div>
             <div>
                 <label class="form-label">Nama Wapresma</label>
                 <input type="text" name="nama_wapresma" value="{{ old('nama_wapresma', $setting->nama_wapresma ?? '') }}" class="form-input">
             </div>
             <div>
-                <label class="form-label">NIM Wapresma</label>
-                <input type="text" name="nim_wapresma" value="{{ old('nim_wapresma', $setting->nim_wapresma ?? '') }}" class="form-input">
+                <label class="form-label">Program Studi Wapresma</label>
+                <input type="text" name="prodi_wapresma" value="{{ old('prodi_wapresma', $setting->prodi_wapresma ?? '') }}" class="form-input">
             </div>
             <div>
                 <label class="form-label">YouTube Profile URL</label>

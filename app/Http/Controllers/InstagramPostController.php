@@ -102,7 +102,7 @@ class InstagramPostController extends Controller
                 if ($image || $title) {
                     return response()->json([
                         'normalized_url' => $normalizedUrl,
-                        'thumbnail_url' => $image,
+                        'thumbnail_url' => InstagramPost::fullSizeMediaUrl($normalizedUrl) ?? $image,
                         'caption' => $title,
                         'author_name' => $author,
                         'description' => $description,
@@ -146,7 +146,7 @@ class InstagramPostController extends Controller
 
             return response()->json([
                 'normalized_url' => $url,
-                'thumbnail_url' => $this->cleanThumbnailUrl($metadata['image'] ?? null),
+                'thumbnail_url' => InstagramPost::fullSizeMediaUrl($url) ?? $this->cleanThumbnailUrl($metadata['image'] ?? null),
                 'caption' => $metadata['title'] ?? '',
                 'author_name' => $metadata['author'] ?? 'Instagram',
                 'description' => $metadata['description'] ?? '',
@@ -340,7 +340,7 @@ class InstagramPostController extends Controller
 
         return response()->json([
             'normalized_url' => $normalizedUrl,
-            'thumbnail_url' => $data['thumbnail_url'] ?? null,
+            'thumbnail_url' => InstagramPost::fullSizeMediaUrl($normalizedUrl) ?? ($data['thumbnail_url'] ?? null),
             'caption' => $data['title'] ?? '',
             'author_name' => $data['author_name'] ?? '',
             'oembed_html' => $data['html'] ?? '',
@@ -364,7 +364,7 @@ class InstagramPostController extends Controller
                 
                 return response()->json([
                     'normalized_url' => $normalizedUrl,
-                    'thumbnail_url' => $image,
+                    'thumbnail_url' => InstagramPost::fullSizeMediaUrl($normalizedUrl) ?? $image,
                     'caption' => $title,
                     'author_name' => $author,
                     'description' => $description,

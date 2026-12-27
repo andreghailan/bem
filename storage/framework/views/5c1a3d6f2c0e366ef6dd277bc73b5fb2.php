@@ -1,15 +1,15 @@
 
 
-<?php $__env->startSection('title', ($setting->nama_bem ?? 'Website BEM') . ' - Beranda'); ?>
+<?php $__env->startSection('title', 'Beranda'); ?>
 
 <?php $__env->startSection('content'); ?>
 <?php
-    $heroImage = asset('bem.png');
+    $heroImage = asset('images/bem-hero.png');
 ?>
 <section id="beranda" role="region" aria-labelledby="hero-heading" class="relative overflow-hidden min-h-screen flex items-center pt-28 pb-20">
     <!-- Background Image -->
     <div class="absolute inset-0 z-0 bg-[#0F172A]">
-        <img src="<?php echo e($heroImage); ?>" alt="Foto kegiatan BEM" class="w-full h-full object-cover object-center opacity-90">
+        <img src="<?php echo e($heroImage); ?>" alt="Foto kegiatan BEM" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center opacity-90">
         
         <!-- Decorative Pattern Overlay (Batik) -->
         <div class="absolute inset-0 opacity-[0.15] z-10" style="background-image: url('<?php echo e(asset('images/pattern-bg.jpg')); ?>'); background-repeat: repeat; background-size: 350px;"></div>
@@ -110,6 +110,27 @@
             0% { transform: translate3d(-90px,0,0); }
             100% { transform: translate3d(85px,0,0); }
         }
+        .portrait-card {
+            transform: perspective(900px) rotateX(0) rotateY(0) rotateZ(0);
+            transform-style: preserve-3d;
+            transition: transform 450ms cubic-bezier(.2,.8,.2,1);
+        }
+        .portrait-stack:hover .portrait-card--left,
+        .portrait-stack:focus-within .portrait-card--left,
+        .portrait-stack.is-spread .portrait-card--left {
+            transform: perspective(900px) translateX(-6px) rotateY(-5deg) rotateX(2deg) rotateZ(-1deg) scale(.98);
+        }
+        .portrait-stack:hover .portrait-card--right,
+        .portrait-stack:focus-within .portrait-card--right,
+        .portrait-stack.is-spread .portrait-card--right {
+            transform: perspective(900px) translateX(6px) rotateY(5deg) rotateX(2deg) rotateZ(1deg) scale(.98);
+        }
+        .portrait-stack:hover .portrait-control,
+        .portrait-stack:focus-within .portrait-control,
+        .portrait-stack.is-spread .portrait-control { z-index: 20; }
+        @media (prefers-reduced-motion: reduce) {
+            .portrait-card { transition: none; }
+        }
     </style>
 </section>
 
@@ -118,42 +139,42 @@
     <div class="rounded-[2.5rem] p-8 md:p-12 border border-white/10 shadow-2xl backdrop-blur-xl bg-[#252756]/90 relative overflow-hidden z-10" data-aos="fade-up">
         <div class="absolute top-0 right-0 w-80 h-80 opacity-[0.08] rounded-full blur-3xl" style="background: #FABA3B;"></div>
         
-        <p class="section-kicker text-center relative mb-6">👥 Kepemimpinan BEM</p>
+        <p class="section-kicker text-center relative mb-6"><i class="fa-solid fa-people-group mr-2" aria-hidden="true"></i>Kepemimpinan BEM</p>
         <h2 class="font-display text-center text-white text-5xl md:text-7xl font-black leading-tight" data-aos="fade-up">Pimpinan<span class="text-[#ffe08a]"> Organisasi</span></h2>
 
-        <div class="relative grid lg:grid-cols-3 gap-8 lg:gap-6 items-center mt-12">
+        <div class="relative grid lg:grid-cols-[1fr_1.15fr_1fr] gap-8 lg:gap-6 items-center mt-12">
             <article class="text-center lg:text-right group relative z-10" data-aos="fade-right">
                 <div class="inline-block px-3 py-1 rounded-full bg-[#ff8c3a]/20 text-[#ff8c3a] text-xs font-bold uppercase tracking-widest mb-3">Presiden Mahasiswa</div>
                 <h3 class="mt-3 text-3xl md:text-4xl font-black text-white group-hover:text-[#ffe08a] transition" style="text-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 20px rgba(255,224,138,0.3);"><?php echo e($setting->nama_presma ?? 'Nama Presma'); ?></h3>
-                <p class="text-sm text-white/70 mt-2 font-medium"><?php echo e($setting->nim_presma ?? '-'); ?></p>
+                <p class="text-sm text-white/70 mt-2 font-medium"><?php echo e($setting->prodi_presma ?? '-'); ?></p>
                 <p class="text-sm text-white/80 mt-5 leading-relaxed">Mengarahkan gerak strategis organisasi untuk memastikan tiap program kerja menghasilkan dampak nyata dan terukur bagi mahasiswa.</p>
             </article>
 
-            <div class="relative mx-auto w-full max-w-xl h-[380px] z-10">
+            <div class="portrait-stack relative mx-auto grid w-full max-w-[30rem] grid-cols-2 items-end gap-3 z-10" x-data="{ spread: false }" :class="{ 'is-spread': spread }">
                 <!-- Glow effect -->
                 <div class="absolute -inset-8 rounded-full opacity-25 blur-3xl -z-10" style="background: rgba(250,186,59,0.18);"></div>
                 
                 <!-- Presma Card -->
-                <div class="absolute left-0 md:left-4 bottom-0 w-48 md:w-56 group/presma" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="relative h-80 rounded-[2rem] overflow-hidden border-4 border-white/40 shadow-2xl shadow-[#ff8c3a]/30 hover:shadow-[0_30px_60px_rgba(255,140,58,0.4)] transition duration-500 group-hover/presma:border-[#ff8c3a]/60">
-                        <img src="<?php echo e($setting?->foto_presma ? asset('storage/' . $setting->foto_presma) : 'https://placehold.co/400x520/png'); ?>" alt="Presma" class="w-full h-full object-cover">
+                <button type="button" @click="spread = !spread" :aria-pressed="spread" aria-label="Tampilkan foto Presiden Mahasiswa" class="portrait-control relative z-10 w-full max-w-[13rem] justify-self-center p-0 border-0 bg-transparent text-left group/presma cursor-pointer focus-visible:ring-4 focus-visible:ring-gold-500 rounded-[2rem]" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="portrait-card portrait-card--left relative aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-white/40 shadow-2xl shadow-[#ff8c3a]/30 hover:shadow-[0_30px_60px_rgba(255,140,58,0.4)] transition duration-500 group-hover/presma:border-[#ff8c3a]/60">
+                        <img src="<?php echo e($setting?->foto_presma ? asset('storage/' . $setting->foto_presma) : 'https://placehold.co/400x520/png'); ?>" alt="Foto Presiden Mahasiswa" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-[#252756]/70 opacity-0 group-hover/presma:opacity-100 transition duration-500"></div>
                     </div>
-                </div>
+                </button>
 
                 <!-- Wapresma Card -->
-                <div class="absolute right-0 md:right-4 bottom-0 w-48 md:w-56 group/wapresma" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="relative h-80 rounded-[2rem] overflow-hidden border-4 border-white/40 shadow-2xl shadow-[#ffe08a]/30 hover:shadow-[0_30px_60px_rgba(255,224,138,0.4)] transition duration-500 group-hover/wapresma:border-[#ffe08a]/60">
-                        <img src="<?php echo e($setting?->foto_wapresma ? asset('storage/' . $setting->foto_wapresma) : 'https://placehold.co/400x520/png'); ?>" alt="Wapresma" class="w-full h-full object-cover">
+                <button type="button" @click="spread = !spread" :aria-pressed="spread" aria-label="Tampilkan foto Wakil Presiden Mahasiswa" class="portrait-control relative z-10 w-full max-w-[13rem] justify-self-center p-0 border-0 bg-transparent text-left group/wapresma cursor-pointer focus-visible:ring-4 focus-visible:ring-gold-500 rounded-[2rem]" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="portrait-card portrait-card--right relative aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-white/40 shadow-2xl shadow-[#ffe08a]/30 hover:shadow-[0_30px_60px_rgba(255,224,138,0.4)] transition duration-500 group-hover/wapresma:border-[#ffe08a]/60">
+                        <img src="<?php echo e($setting?->foto_wapresma ? asset('storage/' . $setting->foto_wapresma) : 'https://placehold.co/400x520/png'); ?>" alt="Foto Wakil Presiden Mahasiswa" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-[#252756]/70 opacity-0 group-hover/wapresma:opacity-100 transition duration-500"></div>
                     </div>
-                </div>
+                </button>
             </div>
 
             <article class="text-center lg:text-left group relative z-10" data-aos="fade-left">
                 <div class="inline-block px-3 py-1 rounded-full bg-[#ffe08a]/20 text-[#ffe08a] text-xs font-bold uppercase tracking-widest mb-3">Wakil Presiden Mahasiswa</div>
                 <h3 class="mt-3 text-3xl md:text-4xl font-black text-white group-hover:text-[#ffe08a] transition" style="text-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 20px rgba(255,224,138,0.3);"><?php echo e($setting->nama_wapresma ?? 'Nama Wapresma'); ?></h3>
-                <p class="text-sm text-white/70 mt-2 font-medium"><?php echo e($setting->nim_wapresma ?? '-'); ?></p>
+                <p class="text-sm text-white/70 mt-2 font-medium"><?php echo e($setting->prodi_wapresma ?? '-'); ?></p>
                 <p class="text-sm text-white/80 mt-5 leading-relaxed">Memastikan sinkronisasi lintas departemen, menjaga ritme eksekusi kabinet, dan memperkuat koordinasi layanan mahasiswa secara berkelanjutan.</p>
             </article>
         </div>
@@ -229,9 +250,9 @@
         </div>
 
         <div class="flex flex-wrap justify-center gap-3 mt-10" data-aos="fade-up" data-aos-delay="100">
-            <button @click="filter = 'Semua'" :class="filter === 'Semua' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-6 py-3 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">Semua</button>
+            <button @click="filter = 'Semua'" :aria-pressed="filter === 'Semua'" :class="filter === 'Semua' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-6 py-3 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">Semua</button>
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $departemenProker; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $dep): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
-                <button @click="filter = '<?php echo e($dep); ?>'" :class="filter === '<?php echo e($dep); ?>' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-6 py-3 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300"><?php echo e($dep); ?></button>
+                <button @click="filter = '<?php echo e($dep); ?>'" :aria-pressed="filter === '<?php echo e($dep); ?>'" :class="filter === '<?php echo e($dep); ?>' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-6 py-3 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300"><?php echo e($dep); ?></button>
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
         </div>
 
@@ -239,7 +260,7 @@
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $programKerja; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $proker): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
                 <article x-show="filter === 'Semua' || filter === '<?php echo e($proker->departemen); ?>'" class="mx-auto w-full max-w-[360px] group" data-aos="zoom-in" data-aos-delay="<?php echo e($loop->index * 80); ?>">
                     <div class="relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-2xl shadow-[#E55836]/20 group-hover:shadow-[0_30px_80px_rgba(229,88,54,0.3)] group-hover:border-[#FABA3B]/50 h-[420px] bg-[#252756] transition duration-500">
-                        <img src="<?php echo e($proker->gambar ? asset('storage/' . $proker->gambar) : 'https://placehold.co/800x500/png'); ?>" alt="<?php echo e($proker->judul); ?>" class="w-full h-full object-cover group-hover:scale-120 transition duration-700 brightness-75 group-hover:brightness-90">
+                        <img src="<?php echo e($proker->gambar ? asset('storage/' . $proker->gambar) : 'https://placehold.co/800x500/png'); ?>" alt="<?php echo e($proker->judul); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-120 transition duration-700 brightness-75 group-hover:brightness-90">
                         <div class="absolute inset-0 bg-[#252756]/80 group-hover:bg-[#252756]/90 transition duration-500"></div>
 
                         <!-- Content Overlay -->
@@ -266,11 +287,11 @@
         </div>
     </div>
 
-    <div x-show="active" x-cloak class="fixed inset-0 z-[70] bg-[#18212e]/72 p-4 md:p-10 backdrop-blur-sm flex items-center justify-center" @click.self="active = null">
+    <div x-show="active" x-cloak role="dialog" aria-modal="true" aria-labelledby="program-modal-title" class="fixed inset-0 z-[70] bg-[#18212e]/72 p-4 md:p-10 backdrop-blur-sm flex items-center justify-center" @click.self="active = null" @keydown.escape.window="active = null">
         <div class="panel p-6 md:p-8 max-w-3xl w-full max-h-[85vh] overflow-y-auto rounded-2xl">
             <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#d9e0e8]">
                 <div>
-                    <h3 class="font-display text-3xl text-[#1f2b3c]" x-text="active?.judul"></h3>
+                    <h3 id="program-modal-title" class="font-display text-3xl text-[#1f2b3c]" x-text="active?.judul"></h3>
                     <p class="text-sm text-[#5e6675] mt-1">Status: <span class="font-semibold text-[#2f3e54]" x-text="active?.status"></span></p>
                 </div>
                 <button @click="active = null" class="px-4 py-2 rounded-lg border border-[#d9e0e8] text-[#1f2b3c] hover:bg-[#f5f7fb] font-semibold">Tutup</button>
@@ -321,7 +342,7 @@
                             </div>
                             <h3 class="font-black text-lg mt-5 text-[#252756] group-hover:text-[#E55836] transition"><?php echo e($item->nama_layanan); ?></h3>
                             <p class="text-xs md:text-sm text-[#252756]/75 mt-3 leading-relaxed"><?php echo e(\Illuminate\Support\Str::limit($item->deskripsi, 90)); ?></p>
-                            <div class="mt-4 inline-flex items-center gap-2 text-[#E55836] text-xs font-bold group-hover:gap-3 transition">Explore →</div>
+                            <div class="mt-4 inline-flex items-center gap-2 text-[#E55836] text-xs font-bold group-hover:gap-3 transition">Lihat layanan <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></div>
                         </div>
                     </a>
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
@@ -371,10 +392,10 @@
             <div class="marquee-track gap-4">
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php for($i = 0; $i < 2; $i++): ?>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $topRow; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $foto): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
-                        <figure data-tilt data-tilt-max="20" data-tilt-speed="400" data-tilt-perspective="500" data-tilt-glare data-tilt-max-glare="0.4" class="flex-none w-48 md:w-64 group relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg shadow-white/10 hover:shadow-[0_20px_50px_rgba(255,224,138,0.2)] hover:border-[#ffe08a]/40 h-32 md:h-40 bg-white/5 transition duration-500 cursor-pointer" style="transform-style: preserve-3d;" data-aos="fade-up" data-aos-delay="<?php echo e($loop->index * 40); ?>">
-                            <img src="<?php echo e(asset('storage/' . $foto->foto)); ?>" alt="<?php echo e($foto->judul_kegiatan); ?>" class="w-full h-full object-cover brightness-75 group-hover:brightness-100" style="transform: translateZ(20px);">
-                            <div class="absolute inset-0 bg-[#252756]/75 opacity-0 group-hover:opacity-100 transition duration-500" style="transform: translateZ(30px);"></div>
-                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500" style="transform: translateZ(50px);">
+                        <figure class="gallery-tile flex-none w-48 md:w-64 group relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg shadow-white/10 hover:shadow-[0_20px_50px_rgba(255,224,138,0.2)] hover:border-[#ffe08a]/40 h-32 md:h-40 bg-white/5 cursor-default" data-aos="fade-up" data-aos-delay="<?php echo e($loop->index * 40); ?>">
+                            <img src="<?php echo e(asset('storage/' . $foto->foto)); ?>" alt="<?php echo e($foto->judul_kegiatan); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover brightness-75 group-hover:brightness-100">
+                            <div class="absolute inset-0 bg-[#252756]/75 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
                                 <i class="fa-regular fa-image text-white text-3xl"></i>
                             </div>
                         </figure>
@@ -385,10 +406,10 @@
             <div class="marquee-track gap-4" style="animation-direction: reverse;">
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php for($i = 0; $i < 2; $i++): ?>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $bottomRow; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $foto): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
-                        <figure data-tilt data-tilt-max="20" data-tilt-speed="400" data-tilt-perspective="500" data-tilt-glare data-tilt-max-glare="0.4" class="flex-none w-48 md:w-64 group relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg shadow-white/10 hover:shadow-[0_20px_50px_rgba(255,224,138,0.2)] hover:border-[#ffe08a]/40 h-32 md:h-40 bg-white/5 transition duration-500 cursor-pointer" style="transform-style: preserve-3d;" data-aos="fade-up" data-aos-delay="<?php echo e((6 + $loop->index) * 40); ?>">
-                            <img src="<?php echo e(asset('storage/' . $foto->foto)); ?>" alt="<?php echo e($foto->judul_kegiatan); ?>" class="w-full h-full object-cover brightness-75 group-hover:brightness-100" style="transform: translateZ(20px);">
-                            <div class="absolute inset-0 bg-[#252756]/75 opacity-0 group-hover:opacity-100 transition duration-500" style="transform: translateZ(30px);"></div>
-                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500" style="transform: translateZ(50px);">
+                        <figure class="gallery-tile flex-none w-48 md:w-64 group relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg shadow-white/10 hover:shadow-[0_20px_50px_rgba(255,224,138,0.2)] hover:border-[#ffe08a]/40 h-32 md:h-40 bg-white/5 cursor-default" data-aos="fade-up" data-aos-delay="<?php echo e((6 + $loop->index) * 40); ?>">
+                            <img src="<?php echo e(asset('storage/' . $foto->foto)); ?>" alt="<?php echo e($foto->judul_kegiatan); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover brightness-75 group-hover:brightness-100">
+                            <div class="absolute inset-0 bg-[#252756]/75 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
                                 <i class="fa-regular fa-image text-white text-3xl"></i>
                             </div>
                         </figure>
@@ -403,7 +424,7 @@
     <div class="panel grid lg:grid-cols-2 gap-8 items-center p-6 md:p-8 bg-[#f5f7fb]">
         <div data-aos="fade-up">
             <p class="text-sm uppercase tracking-wide text-[#5e6675]">Video</p>
-            <h2 class="section-title mt-2">Company Profile</h2>
+            <h2 class="section-title mt-2">Profil Organisasi</h2>
             <p class="text-[#5e6675] mt-3">Kenali lebih dekat gerakan, program, dan semangat kolaborasi BEM.</p>
         </div>
         <div data-aos="fade-left" class="aspect-video rounded-2xl overflow-hidden bg-[#eef1f4] border border-[#d9e0e8]">
@@ -411,7 +432,7 @@
                 <?php
                     $embedUrl = preg_replace('/watch\?v=([^&]+)/', 'embed/$1', $setting->link_youtube_profile);
                 ?>
-                <iframe class="w-full h-full" src="<?php echo e($embedUrl); ?>" title="Company Profile" allowfullscreen></iframe>
+                <iframe class="w-full h-full" src="<?php echo e($embedUrl); ?>" title="Profil Organisasi" loading="lazy" allowfullscreen></iframe>
             <?php else: ?>
                 <div class="w-full h-full grid place-items-center text-[#5e6675]">Link YouTube belum diatur.</div>
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
@@ -425,9 +446,9 @@
         <div class="absolute top-0 left-0 w-80 h-80 opacity-[0.06] rounded-full blur-3xl z-0" style="background: #ff8c3a;"></div>
         
         <div class="relative text-center mb-12 z-10" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#ff8c3a]/20 text-[#ff8c3a] text-xs font-bold uppercase tracking-widest mb-4">📱 Media Sosial</p>
-            <h2 class="font-display text-5xl md:text-7xl text-[#252756] font-black leading-tight">Instagram<span class="text-[#E55836]"> Feed</span></h2>
-            <p class="mt-6 text-[#252756]/80 text-sm md:text-base">List beberapa feed terbaru dari instagram BEM Kabinet NawaSena</p>
+            <p class="inline-block px-4 py-2 rounded-full bg-[#ff8c3a]/20 text-[#ff8c3a] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-solid fa-hashtag mr-2" aria-hidden="true"></i>Media Sosial</p>
+            <h2 class="font-display text-5xl md:text-7xl text-[#252756] font-black leading-tight">Instagram<span class="text-[#E55836]"> BEM</span></h2>
+            <p class="mt-6 text-[#252756]/80 text-sm md:text-base">Beberapa kiriman terbaru dari Instagram BEM Kabinet NawaSena.</p>
         </div>
 
         <div class="relative grid md:grid-cols-3 gap-7 mt-12 z-10">
@@ -439,14 +460,14 @@
                             <div class="w-6 h-6 rounded-full bg-[#FABA3B] shadow-lg"></div>
                             <span class="text-xs font-black text-[#252756] uppercase tracking-wide"><?php echo e($post->author_name ?: 'bemnawasena'); ?></span>
                         </div>
-                        <span class="text-[10px] px-3 py-1 rounded-full bg-[#E55836] text-[#252756] font-bold uppercase">Live</span>
+                        <span class="text-[10px] px-3 py-1 rounded-full bg-[#E55836] text-[#252756] font-bold uppercase">Kiriman</span>
                     </div>
 
                     <!-- Image - Portrait 4:5 -->
                     <a href="<?php echo e($post->link_post); ?>" target="_blank" rel="noopener" class="block overflow-hidden flex-shrink-0 bg-[#252756] relative group/image">
-                        <img src="<?php echo e($post->thumbnail_url ?: 'https://placehold.co/1080x1350/png'); ?>" alt="Instagram post" class="w-full aspect-[4/5] object-cover group-hover/image:scale-110 transition duration-500 brightness-75 group-hover/image:brightness-100">
+                        <img src="<?php echo e($post->display_thumbnail_url ?: 'https://placehold.co/1080x1350/png'); ?>" alt="<?php echo e(\Illuminate\Support\Str::limit(strip_tags($post->caption ?: 'Kiriman Instagram BEM'), 100)); ?>" loading="lazy" decoding="async" class="w-full aspect-[4/5] object-contain transition duration-500 brightness-75 group-hover/image:brightness-100">
                         <div class="absolute inset-0 bg-[#252756]/70 opacity-0 group-hover/image:opacity-100 transition duration-500 flex items-center justify-center">
-                            <span class="text-4xl">📸</span>
+                            <i class="fa-brands fa-instagram text-4xl text-white" aria-hidden="true"></i>
                         </div>
                     </a>
 
@@ -476,7 +497,7 @@
         <div class="absolute top-0 right-0 w-80 h-80 opacity-[0.08] rounded-full blur-3xl" style="background: #FABA3B;"></div>
         
         <div class="relative text-center mb-12" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#E55836]/20 text-[#E55836] text-xs font-bold uppercase tracking-widest mb-4">📰 Informasi Terkini</p>
+            <p class="inline-block px-4 py-2 rounded-full bg-[#E55836]/20 text-[#E55836] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-regular fa-newspaper mr-2" aria-hidden="true"></i>Informasi Terkini</p>
             <h2 class="font-display text-5xl md:text-7xl text-[#FABA3B] font-black leading-tight">Berita<span class="text-[#E55836]"> Terkini</span></h2>
             <p class="mt-6 text-[#f5e8c8]/85 text-sm md:text-base">Pantau agenda, sorotan kegiatan, dan kabar terbaru dari BEM.</p>
         </div>
@@ -486,7 +507,7 @@
                 <article class="group relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-xl shadow-[#252756]/20 hover:shadow-[0_20px_60px_rgba(229,88,54,0.22)] hover:border-[#FABA3B]/40 transition duration-500 bg-[#252756]/75" data-aos="fade-up" data-aos-delay="<?php echo e($loop->index * 100); ?>">
                     <div class="h-52 bg-[#252756] grid place-items-center relative overflow-hidden">
                         <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500" style="background: rgba(229,88,54,0.1);"></div>
-                        <img src="<?php echo e($artikel->gambar_cover ? asset('storage/' . $artikel->gambar_cover) : ($setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/400x300/png')); ?>" alt="<?php echo e($artikel->judul); ?>" class="w-32 h-32 object-cover rounded-2xl bg-white/10 p-2 shadow-lg group-hover:scale-110 transition duration-500">
+                        <img src="<?php echo e($artikel->gambar_cover ? asset('storage/' . $artikel->gambar_cover) : ($setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/400x300/png')); ?>" alt="<?php echo e($artikel->judul); ?>" loading="lazy" decoding="async" class="w-full h-full <?php echo e($artikel->gambar_cover ? 'object-cover' : 'object-contain p-8'); ?> shadow-lg group-hover:scale-105 transition duration-500">
                     </div>
 
                     <div class="p-6 relative z-10">
@@ -520,7 +541,7 @@
         <div class="absolute bottom-0 left-0 w-96 h-96 opacity-[0.06] rounded-full blur-3xl z-0" style="background: #E55836;"></div>
         
         <div class="relative text-center mb-12 z-10" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#FABA3B] text-xs font-bold uppercase tracking-widest mb-4">💡 Edukasi & Inspirasi</p>
+            <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#FABA3B] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-regular fa-lightbulb mr-2" aria-hidden="true"></i>Edukasi & Inspirasi</p>
             <h2 class="font-display text-5xl md:text-7xl text-[#FABA3B] font-black leading-tight">Artikel<span class="text-[#E55836]"> Terbaru</span></h2>
             <p class="mt-6 text-[#FABA3B] font-semibold text-sm md:text-base">Bacaan ringan, inspiratif, dan edukatif untuk mahasiswa.</p>
         </div>
@@ -530,7 +551,7 @@
                 <article class="group relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-xl shadow-[#252756]/20 hover:shadow-[0_20px_60px_rgba(229,88,54,0.2)] hover:border-[#E55836]/40 transition duration-500 bg-[#252756]/90" data-aos="fade-up" data-aos-delay="<?php echo e($loop->index * 100); ?>">
                     <div class="h-52 bg-[#252756] grid place-items-center relative overflow-hidden">
                         <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500" style="background: rgba(37,39,86,0.18);"></div>
-                        <img src="<?php echo e($artikel->gambar_cover ? asset('storage/' . $artikel->gambar_cover) : ($setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/400x300/png')); ?>" alt="<?php echo e($artikel->judul); ?>" class="w-32 h-32 object-cover rounded-2xl bg-white/10 p-2 shadow-lg group-hover:scale-110 transition duration-500">
+                        <img src="<?php echo e($artikel->gambar_cover ? asset('storage/' . $artikel->gambar_cover) : ($setting?->logo ? asset('storage/' . $setting->logo) : 'https://placehold.co/400x300/png')); ?>" alt="<?php echo e($artikel->judul); ?>" loading="lazy" decoding="async" class="w-full h-full <?php echo e($artikel->gambar_cover ? 'object-cover' : 'object-contain p-8'); ?> shadow-lg group-hover:scale-105 transition duration-500">
                     </div>
 
                     <div class="p-6 relative z-10">
@@ -565,7 +586,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Header -->
         <div class="mb-12 text-center" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#ffe08a]/20 text-[#FABA3B] text-xs font-bold uppercase tracking-widest mb-4">👥 Tim Kami</p>
+            <p class="inline-block px-4 py-2 rounded-full bg-[#ffe08a]/20 text-[#FABA3B] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-solid fa-people-group mr-2" aria-hidden="true"></i>Tim Kami</p>
             <h2 class="font-display text-5xl md:text-7xl text-[#252756] font-black leading-tight">Anggota<span class="text-[#E55836]"> BEM</span></h2>
         </div>
 
@@ -581,7 +602,7 @@
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $groupedAnggota; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $depName => $members): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
                 <div @click="activeDep = '<?php echo e($depName); ?>'" class="cursor-pointer group relative rounded-3xl overflow-hidden shadow-xl border border-black/10 aspect-video flex items-end p-6 bg-white transition duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-[#FABA3B]" data-aos="fade-up" data-aos-delay="<?php echo e($loop->index * 100); ?>">
                     <!-- Group Photo -->
-                    <img src="<?php echo e((isset($departemenModels[$depName]) && $departemenModels[$depName]->foto) ? Storage::url($departemenModels[$depName]->foto) : asset('images/bem.png')); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="<?php echo e($depName); ?>">
+                    <img src="<?php echo e((isset($departemenModels[$depName]) && $departemenModels[$depName]->foto) ? Storage::url($departemenModels[$depName]->foto) : asset('images/bem.png')); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy" decoding="async" alt="<?php echo e($depName); ?>">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#252756]/90 via-[#252756]/40 to-transparent"></div>
                     <div class="relative z-10 w-full text-center">
                         <h3 class="text-2xl font-black text-white group-hover:text-[#FABA3B] transition shadow-black drop-shadow-md"><?php echo e($depName); ?></h3>
@@ -607,12 +628,11 @@
                         <article class="group relative rounded-3xl overflow-hidden border border-black/10 shadow-lg shadow-black/5 hover:shadow-[0_20px_50px_rgba(250,186,59,0.15)] hover:border-[#FABA3B]/40 p-6 text-center bg-white/90 backdrop-blur-sm transition duration-500">
                             <div class="relative inline-block">
                                 <div class="absolute -inset-1 rounded-full opacity-0 group-hover:opacity-100 transition duration-500 blur-xl" style="background: rgba(250,186,59,0.22);"></div>
-                                <img src="<?php echo e($item->foto ? asset('storage/' . $item->foto) : 'https://placehold.co/320x320/png'); ?>" alt="<?php echo e($item->nama); ?>" class="relative w-28 h-28 mx-auto rounded-full object-cover border-4 border-[#ffe08a]/40 shadow-xl group-hover:border-[#ffe08a] group-hover:shadow-[0_15px_35px_rgba(255,224,138,0.3)] transition duration-500">
+                                <img src="<?php echo e($item->foto ? asset('storage/' . $item->foto) : 'https://placehold.co/320x320/png'); ?>" alt="<?php echo e($item->nama); ?>" loading="lazy" decoding="async" class="relative w-28 h-28 mx-auto rounded-full object-cover border-4 border-[#ffe08a]/40 shadow-xl group-hover:border-[#ffe08a] group-hover:shadow-[0_15px_35px_rgba(255,224,138,0.3)] transition duration-500">
                             </div>
                             <h3 class="font-black text-lg mt-5 text-[#252756] group-hover:text-[#E55836] transition"><?php echo e($item->nama); ?></h3>
                             <p class="text-sm text-[#252756]/90 font-semibold mt-1"><?php echo e($item->jabatan); ?></p>
                             <p class="text-xs text-[#252756]/80 mt-2"><?php echo e($item->departemen ?? 'Pengurus Inti'); ?></p>
-                            <p class="text-xs text-[#E55836] mt-2 font-mono font-bold"><?php echo e($item->nim); ?></p>
                         </article>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                 </div>
@@ -625,7 +645,7 @@
     <div class="rounded-[2.5rem] border border-black/5 shadow-2xl bg-white p-8 md:p-12 relative overflow-hidden z-10">
         <div class="absolute inset-0 opacity-[0.12] z-0" style="background-image: url('<?php echo e(asset('images/pattern-bg.jpg')); ?>'); background-repeat: repeat; background-size: 350px;"></div>
         <div class="mb-8 relative z-10" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#252756] text-xs font-bold uppercase tracking-widest mb-4">📅 Jadwal Kegiatan</p>
+            <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#252756] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-regular fa-calendar-days mr-2" aria-hidden="true"></i>Jadwal Kegiatan</p>
             <h2 class="font-display text-5xl md:text-7xl text-[#252756] font-black leading-tight">Kalender<span class="text-[#E55836]"> Kegiatan</span></h2>
         </div>
         <div id="calendar" class="mt-8 relative z-10 [&_.fc]:border-0 [&_.fc-toolbar-title]:text-[#252756] [&_.fc-button-primary]:bg-[#FABA3B] [&_.fc-button-primary]:border-transparent [&_.fc-button-primary]:text-[#252756] [&_.fc-button-primary:hover]:bg-[#ffe08a] [&_.fc-button-primary:hover]:text-[#252756] [&_.fc-button-primary:hover]:shadow-lg [&_.fc-button-primary:hover]:shadow-[#E55836]/40 [&_.fc-button-primary.fc-button-active]:bg-[#E55836] [&_.fc-button-primary.fc-button-active]:text-white [&_.fc-button-primary.fc-button-active]:shadow-lg [&_.fc-button-primary.fc-button-active]:shadow-[#E55836]/50 [&_.fc-daygrid-day]:border-black/5 [&_.fc-daygrid-day.fc-day-other]:bg-black/5 [&_.fc-daygrid-day.fc-day-today]:bg-[#FABA3B]/15 [&_.fc-col-header-cell]:border-black/5 [&_.fc-col-header-cell]:bg-black/5 [&_.fc-col-header-cell]:text-[#252756] [&_.fc-col-header-cell-cushion]:text-[#252756] [&_.fc-daygrid-day-number]:text-[#252756] [&_.fc-event]:bg-[#FABA3B] [&_.fc-event]:border-[#FABA3B] [&_.fc-event-title]:font-bold [&_.fc-event-title]:text-[#252756]"></div>
