@@ -9,7 +9,6 @@
         @method('PUT')
         <div class="grid md:grid-cols-2 gap-3">
             <div><label class="form-label">Nama</label><input type="text" name="nama" value="{{ old('nama', $item->nama) }}" class="form-input" required></div>
-            <div><label class="form-label">NIM</label><input type="text" name="nim" value="{{ old('nim', $item->nim) }}" class="form-input"></div>
             <div><label class="form-label">Jabatan</label><input type="text" name="jabatan" value="{{ old('jabatan', $item->jabatan) }}" class="form-input" required></div>
             <div>
                 <label class="form-label">Departemen</label>

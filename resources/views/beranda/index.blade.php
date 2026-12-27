@@ -126,8 +126,125 @@
         .portrait-stack:hover .portrait-control,
         .portrait-stack:focus-within .portrait-control,
         .portrait-stack.is-spread .portrait-control { z-index: 20; }
+        #program-kerja .program-static-track {
+            flex-wrap: wrap;
+            justify-content: center;
+            overflow: visible;
+            scroll-snap-type: none;
+        }
+        #program-kerja .program-static-track > article {
+            flex: 0 1 calc((100% - 1.25rem) / 2);
+            max-width: 24rem;
+            scroll-snap-align: none;
+        }
+        #program-kerja .program-3d-stage {
+            display: block;
+            min-height: 360px;
+            overflow: hidden;
+            padding: 10px 0;
+            perspective: 1100px;
+            scroll-snap-type: none;
+        }
+        #program-kerja .program-3d-stage > article {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 78%;
+            max-width: 24rem;
+            flex: none;
+            transform-style: preserve-3d;
+            transition: transform 450ms cubic-bezier(.2,.8,.2,1), opacity 450ms ease, filter 450ms ease;
+            scroll-snap-align: none;
+        }
+        #program-kerja .program-3d-stage > article.program-3d-active {
+            z-index: 3;
+            opacity: 1;
+            filter: none;
+            transform: translateX(-50%) scale(1.02);
+            animation: program-card-float 5s ease-in-out infinite;
+        }
+        #program-kerja .program-3d-stage > article.program-3d-left {
+            z-index: 2;
+            opacity: .68;
+            filter: saturate(.72);
+            transform: translateX(calc(-50% - 98%)) rotateY(16deg) scale(.84);
+        }
+        #program-kerja .program-3d-stage > article.program-3d-right {
+            z-index: 2;
+            opacity: .68;
+            filter: saturate(.72);
+            transform: translateX(calc(-50% + 98%)) rotateY(-16deg) scale(.84);
+        }
+        #program-kerja .program-3d-stage > article.program-3d-hidden {
+            z-index: 0;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-50%) scale(.72);
+        }
+        #program-kerja .program-3d-stage .program-card-actions {
+            pointer-events: none;
+        }
+        #program-kerja .program-3d-stage > article.program-3d-active .program-card-actions {
+            pointer-events: auto;
+        }
+        @keyframes program-card-float {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -5px; }
+        }
+        #anggota .member-department-card {
+            transform-style: preserve-3d;
+            transition: transform 350ms cubic-bezier(.2,.8,.2,1), box-shadow 350ms ease, border-color 350ms ease;
+        }
+        #anggota .member-department-card:hover,
+        #anggota .member-department-card:focus-visible {
+            transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+        }
+        #anggota .member-dialog-panel {
+            transition: opacity 200ms ease, transform 200ms ease;
+        }
         @media (prefers-reduced-motion: reduce) {
-            .portrait-card { transition: none; }
+            .portrait-card,
+            #program-kerja .program-3d-stage > article,
+            #program-kerja [data-aos],
+            #anggota [data-aos],
+            #anggota .member-department-card,
+            #anggota .member-dialog-panel {
+                animation: none !important;
+                transition: none !important;
+            }
+            #anggota .member-department-card,
+            #program-kerja [data-aos],
+            #anggota [data-aos] { transform: none !important; }
+            #program-kerja [data-aos],
+            #anggota [data-aos] {
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+            #program-kerja .program-3d-stage > article.program-3d-active { translate: none !important; }
+            #anggota .member-department-grid,
+            #anggota .member-dialog-overlay,
+            #anggota .member-department-card img {
+                transition: none !important;
+            }
+            #anggota .member-department-card img { transform: none !important; }
+        }
+        @media (max-width: 639px) {
+            #program-kerja .program-static-track > article { flex-basis: 100%; }
+            #program-kerja .program-3d-stage > article.program-3d-left {
+                transform: translateX(calc(-50% - 98%)) scale(.88);
+            }
+            #program-kerja .program-3d-stage > article.program-3d-right {
+                transform: translateX(calc(-50% + 98%)) scale(.88);
+            }
+        }
+        @media (min-width: 640px) {
+            #program-kerja .program-static-track > article { flex-basis: calc((100% - 1.25rem) / 2); }
+            #program-kerja .program-3d-stage > article { width: 52%; }
+        }
+        @media (min-width: 1024px) {
+            #program-kerja .program-static-track > article { flex-basis: calc((100% - 2.5rem) / 3); }
+            #program-kerja .program-3d-stage > article { width: 36%; }
         }
     </style>
 </section>
@@ -238,49 +355,129 @@
     </div>
 </section>
 
-<section id="program-kerja" class="section-wrap py-12 md:py-16" style="background: rgba(37,39,86,0.08);" x-data="{ filter: 'Semua', active: null }">
-    <div class="rounded-[2.5rem] border border-white/10 shadow-2xl backdrop-blur-xl bg-[#252756]/85 px-6 md:px-12 py-12 md:py-16">
+<section id="program-kerja" class="section-wrap py-10 md:py-14" style="background: rgba(37,39,86,0.08);" x-data="{
+    filter: 'Semua',
+    active: null,
+    activeIndex: 0,
+    isCarousel: false,
+    touchStartX: 0,
+    init() { this.$nextTick(() => this.updateCarousel()); },
+    visibleCards() {
+        const track = this.$refs.track;
+        if (!track) return [];
+        return [...track.querySelectorAll('[data-program-card]')]
+            .filter((card) => getComputedStyle(card).display !== 'none');
+    },
+    setFilter(value) {
+        this.filter = value;
+        this.activeIndex = 0;
+        this.$nextTick(() => {
+            this.updateCarousel();
+        });
+    },
+    updateCarousel() {
+        const cards = this.visibleCards();
+        this.isCarousel = cards.length > 2;
+        if (!this.isCarousel || this.activeIndex >= cards.length) this.activeIndex = 0;
+    },
+    cardPosition(card) {
+        const cards = this.visibleCards();
+        const index = cards.indexOf(card);
+        if (index < 0) return 'program-card-hidden';
+        if (cards.length <= 2) return 'program-card-static';
+        let offset = (index - this.activeIndex + cards.length) % cards.length;
+        if (offset > cards.length / 2) offset -= cards.length;
+        if (Math.abs(offset) > 1) return 'program-3d-hidden';
+        if (offset === 0) return 'program-3d-active';
+        return offset < 0 ? 'program-3d-left' : 'program-3d-right';
+    },
+    isActionEnabled(card) {
+        return !this.isCarousel || this.visibleCards().indexOf(card) === this.activeIndex;
+    },
+    selectCard(card) {
+        if (!this.isCarousel) return;
+        const index = this.visibleCards().indexOf(card);
+        if (index >= 0) this.activeIndex = index;
+    },
+    moveCarousel(direction) {
+        const count = this.visibleCards().length;
+        if (count < 3) return;
+        this.activeIndex = (this.activeIndex + direction + count) % count;
+    },
+    startSwipe(event) {
+        this.touchStartX = event.changedTouches[0].screenX;
+    },
+    endSwipe(event) {
+        const distance = event.changedTouches[0].screenX - this.touchStartX;
+        if (Math.abs(distance) < 45) return;
+        this.moveCarousel(distance < 0 ? 1 : -1);
+    },
+}">
+    <div class="rounded-[2.5rem] border border-white/10 shadow-2xl backdrop-blur-xl bg-[#252756]/85 px-5 sm:px-6 md:px-10 py-9 md:py-12">
         <div class="text-center" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#ff8c3a]/20 text-[#ff8c3a] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-solid fa-bolt mr-1"></i> Gerak Strategis</p>
-            <h2 class="font-display text-5xl md:text-7xl text-white font-black leading-tight">Program Kerja<br><span class="text-[#ffe08a]">Unggulan</span></h2>
-            <p class="mt-6 text-white/80 text-sm md:text-base max-w-3xl mx-auto leading-relaxed">Rangkaian Program Kerja Unggulan yang Mendorong Inovasi, Kolaborasi, dan Dampak Nyata Bagi Mahasiswa</p>
+            <p class="inline-block px-4 py-2 rounded-full bg-[#ff8c3a]/20 text-[#ff8c3a] text-xs font-bold uppercase tracking-widest mb-3"><i class="fa-solid fa-bolt mr-1"></i> Gerak Strategis</p>
+            <h2 class="font-display text-4xl md:text-5xl text-white font-black leading-tight">Program Kerja<br><span class="text-[#ffe08a]">Unggulan</span></h2>
+            <p class="mt-4 text-white/80 text-sm md:text-base max-w-3xl mx-auto leading-relaxed">Rangkaian Program Kerja Unggulan yang Mendorong Inovasi, Kolaborasi, dan Dampak Nyata Bagi Mahasiswa</p>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-3 mt-10" data-aos="fade-up" data-aos-delay="100">
-            <button @click="filter = 'Semua'" :aria-pressed="filter === 'Semua'" :class="filter === 'Semua' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-6 py-3 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">Semua</button>
+        <div class="flex flex-wrap justify-center gap-2.5 mt-7" data-aos="fade-up" data-aos-delay="100">
+            <button type="button" @click="setFilter('Semua')" :aria-pressed="filter === 'Semua'" :class="filter === 'Semua' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-5 py-2.5 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">Semua</button>
             @foreach($departemenProker as $dep)
-                <button @click="filter = '{{ $dep }}'" :aria-pressed="filter === '{{ $dep }}'" :class="filter === '{{ $dep }}' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-6 py-3 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">{{ $dep }}</button>
+                <button type="button" @click="setFilter(@js($dep))" :aria-pressed="filter === @js($dep)" :class="filter === @js($dep) ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-5 py-2.5 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">{{ $dep }}</button>
             @endforeach
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-14">
+        <div class="mt-7" data-aos="fade-up" @resize.window.debounce.100ms="updateCarousel()">
+            <div class="program-carousel-track" x-ref="track" :class="isCarousel ? 'program-3d-stage' : 'program-static-track'" @touchstart.passive="startSwipe($event)" @touchend="endSwipe($event)">
             @forelse($programKerja as $proker)
-                <article x-show="filter === 'Semua' || filter === '{{ $proker->departemen }}'" class="mx-auto w-full max-w-[360px] group" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 80 }}">
-                    <div class="relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-2xl shadow-[#E55836]/20 group-hover:shadow-[0_30px_80px_rgba(229,88,54,0.3)] group-hover:border-[#FABA3B]/50 h-[420px] bg-[#252756] transition duration-500">
-                        <img src="{{ $proker->gambar ? asset('storage/' . $proker->gambar) : 'https://placehold.co/800x500/png' }}" alt="{{ $proker->judul }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-120 transition duration-700 brightness-75 group-hover:brightness-90">
-                        <div class="absolute inset-0 bg-[#252756]/80 group-hover:bg-[#252756]/90 transition duration-500"></div>
+                <article data-program-card x-show="filter === 'Semua' || filter === @js($proker->departemen)" :class="cardPosition($el)" @click="selectCard($el)" class="group w-full">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-2xl shadow-[#E55836]/20 group-hover:shadow-[0_24px_60px_rgba(229,88,54,0.3)] group-hover:border-[#FABA3B]/50 h-[340px] bg-[#252756] transition duration-500">
+                        @if($proker->gambar)
+                            <img src="{{ asset('storage/' . $proker->gambar) }}" alt="{{ $proker->judul }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700 brightness-75 group-hover:brightness-90">
+                        @else
+                            <div class="absolute inset-0 bg-gradient-to-br from-[#252756] via-[#34386f] to-[#E55836]/80" aria-hidden="true"></div>
+                            <div class="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-2xl border border-white/20 bg-white/10 text-[#ffe08a]" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+                        @endif
+                        <div class="absolute inset-0 bg-[#252756]/55 group-hover:bg-[#252756]/70 transition duration-500"></div>
 
                         <!-- Content Overlay -->
-                        <div class="absolute left-0 right-0 bottom-0 p-6 z-20 bg-gradient-to-t from-[#252756]/95 via-[#252756]/78 to-transparent">
+                        <div class="absolute left-0 right-0 bottom-0 p-4 sm:p-5 z-20 bg-gradient-to-t from-[#252756]/95 via-[#252756]/78 to-transparent">
                             <!-- Badge -->
-                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E55836] text-white text-[11px] md:text-sm font-black uppercase tracking-[0.14em] mb-4 shadow-lg shadow-[#E55836]/45 ring-1 ring-white/20 backdrop-blur-sm group-hover:shadow-[0_15px_35px_rgba(229,88,54,0.55)] transition">
-                                <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
-                                <span class="text-white font-black tracking-wide" style="text-shadow: 0 1px 3px rgba(0,0,0,0.65);">{{ $proker->departemen ?? '-' }}</span>
+                            <div class="inline-flex max-w-full items-center gap-2 px-3 py-1.5 rounded-full bg-[#E55836] text-white text-[10px] font-black uppercase tracking-[0.1em] mb-2 shadow-lg shadow-[#E55836]/45 ring-1 ring-white/20 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-white"></span>
+                                <span class="truncate text-white font-black tracking-wide" style="text-shadow: 0 1px 3px rgba(0,0,0,0.65);">{{ $proker->departemen ?? '-' }}</span>
                             </div>
                             
-                            <h3 class="text-white text-xl md:text-2xl font-black leading-tight group-hover:text-[#ffe08a] transition">{{ $proker->judul }}</h3>
-                            <p class="text-white text-sm mt-3 line-clamp-2 leading-relaxed font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{{ Illuminate\Support\Str::limit(strip_tags($proker->konten), 80) }}</p>
+                            <h3 class="line-clamp-2 min-h-[3.5rem] text-white text-lg md:text-xl font-black leading-tight group-hover:text-[#ffe08a] transition">{{ $proker->judul }}</h3>
+                            <p class="text-white text-xs mt-1.5 line-clamp-2 leading-relaxed font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{{ Illuminate\Support\Str::limit(strip_tags($proker->deskripsi_singkat ?: $proker->konten), 90) }}</p>
                             
-                            <div class="flex items-center justify-between gap-3 mt-4 pt-4 border-t border-white/10">
-                                <button @click="active = { judul: @js($proker->judul), konten: @js($proker->konten), status: @js($proker->status) }" class="flex-1 px-4 py-2.5 rounded-lg bg-[#FABA3B] hover:shadow-lg hover:shadow-[#E55836]/50 text-[#252756] text-xs font-bold transition duration-300 transform hover:scale-105">Ringkasan</button>
-                                <a href="{{ route('proker.show', $proker->slug) }}" class="px-4 py-2.5 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition duration-300">Detail</a>
+                            <div class="program-card-actions flex items-center justify-between gap-3 mt-3 pt-3 border-t border-white/10">
+                                <button type="button" :disabled="!isActionEnabled($el)" :aria-disabled="!isActionEnabled($el)" @click="if (isActionEnabled($el)) active = { judul: @js($proker->judul), konten: @js($proker->konten), status: @js($proker->status) }" class="min-h-10 flex-1 px-3 py-2 rounded-lg bg-[#FABA3B] hover:shadow-lg hover:shadow-[#E55836]/50 text-[#252756] text-xs font-bold transition duration-300 disabled:cursor-not-allowed disabled:opacity-70">Ringkasan</button>
+                                <a href="{{ route('proker.show', $proker->slug) }}" :tabindex="isActionEnabled($el) ? 0 : -1" :aria-disabled="!isActionEnabled($el)" @click="if (!isActionEnabled($el)) $event.preventDefault()" class="min-h-10 inline-flex items-center px-4 py-2 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition duration-300">Detail</a>
                             </div>
                         </div>
                     </div>
                 </article>
             @empty
-                <div class="md:col-span-3 text-center text-white/60 py-12">Belum ada data program kerja.</div>
+                <div class="w-full text-center text-white/60 py-10">Belum ada data program kerja.</div>
             @endforelse
+            </div>
+
+            <div class="mt-4 flex min-h-10 items-center justify-center gap-3" x-show="isCarousel" x-cloak>
+                <button type="button" @click="moveCarousel(-1)" aria-label="Program sebelumnya" class="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
+                <span class="min-w-12 text-center text-sm font-bold text-white" x-text="(activeIndex + 1) + ' / ' + visibleCards().length"></span>
+                <button type="button" @click="moveCarousel(1)" aria-label="Program berikutnya" class="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20">
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="mt-7 text-center">
+                <a href="{{ route('proker.index') }}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#FABA3B]/60 bg-[#FABA3B] px-6 py-3 text-sm font-bold text-[#252756] shadow-lg shadow-[#E55836]/25 transition hover:-translate-y-0.5 hover:bg-[#ffe08a]">
+                    Lihat Semua Program <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -576,7 +773,24 @@
     </div>
 </section>
 
-<section x-data="{ activeDep: null }" class="section-wrap py-12 md:py-24 relative overflow-hidden" id="anggota" style="background-color: #ffffff;">
+<section x-data="{
+    activeDep: null,
+    previousDocumentOverflow: null,
+    init() {
+        this.$watch('activeDep', (value) => {
+            const root = document.documentElement;
+            if (value) {
+                if (this.previousDocumentOverflow === null) this.previousDocumentOverflow = root.style.overflow;
+                root.style.overflow = 'hidden';
+                this.$nextTick(() => this.$refs.departmentDialog?.focus());
+            } else if (this.previousDocumentOverflow !== null) {
+                root.style.overflow = this.previousDocumentOverflow;
+                this.previousDocumentOverflow = null;
+            }
+        });
+    },
+    closeDepartment() { this.activeDep = null; },
+}" class="section-wrap py-12 md:py-24 relative" id="anggota" style="background-color: #ffffff;">
     <div class="absolute inset-0 opacity-[0.12] z-0" style="background-image: url('{{ asset('images/pattern-bg.jpg') }}'); background-repeat: repeat; background-size: 350px;"></div>
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -594,45 +808,54 @@
         @endphp
 
         <!-- Department Cards Grid (Visible when no department is selected) -->
-        <div x-show="!activeDep" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8 relative z-10">
+        <div x-show="!activeDep" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="member-department-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5 relative z-10">
             @foreach($groupedAnggota as $depName => $members)
-                <div @click="activeDep = '{{ $depName }}'" class="cursor-pointer group relative rounded-3xl overflow-hidden shadow-xl border border-black/10 aspect-video flex items-end p-6 bg-white transition duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-[#FABA3B]" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
+                <button type="button" @click="activeDep = @js($depName)" :aria-expanded="activeDep === @js($depName)" aria-haspopup="dialog" class="member-department-card w-full cursor-pointer group relative rounded-2xl overflow-hidden shadow-xl border border-black/10 aspect-[4/3] flex items-end p-4 bg-white hover:shadow-2xl hover:border-[#FABA3B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FABA3B]" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
                     <!-- Group Photo -->
                     <img src="{{ (isset($departemenModels[$depName]) && $departemenModels[$depName]->foto) ? Storage::url($departemenModels[$depName]->foto) : asset('images/bem.png') }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy" decoding="async" alt="{{ $depName }}">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#252756]/90 via-[#252756]/40 to-transparent"></div>
                     <div class="relative z-10 w-full text-center">
-                        <h3 class="text-2xl font-black text-white group-hover:text-[#FABA3B] transition shadow-black drop-shadow-md">{{ $depName }}</h3>
-                        <p class="text-white/90 text-sm mt-1 font-bold">{{ $members->count() }} Anggota</p>
+                        <h3 class="text-lg md:text-xl font-black text-white group-hover:text-[#FABA3B] transition shadow-black drop-shadow-md">{{ $depName }}</h3>
+                        <p class="text-white/90 text-xs mt-1 font-bold">{{ $members->count() }} Anggota</p>
                     </div>
-                </div>
+                </button>
             @endforeach
         </div>
 
-        <!-- Department Members Detail (Visible when a department is selected) -->
-        <div x-show="activeDep" style="display: none;" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
-            
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 bg-white/80 backdrop-blur-md p-6 rounded-3xl border border-black/5 shadow-lg">
-                <h3 class="text-3xl md:text-4xl font-black text-[#252756]" x-text="activeDep"></h3>
-                <button @click="activeDep = null" class="px-6 py-3 bg-[#FABA3B] hover:bg-[#ffe08a] text-[#252756] rounded-xl font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar
-                </button>
-            </div>
-            
-            @foreach($groupedAnggota as $depName => $members)
-                <div x-show="activeDep === '{{ $depName }}'" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    @foreach($members as $item)
-                        <article class="group relative rounded-3xl overflow-hidden border border-black/10 shadow-lg shadow-black/5 hover:shadow-[0_20px_50px_rgba(250,186,59,0.15)] hover:border-[#FABA3B]/40 p-6 text-center bg-white/90 backdrop-blur-sm transition duration-500">
-                            <div class="relative inline-block">
-                                <div class="absolute -inset-1 rounded-full opacity-0 group-hover:opacity-100 transition duration-500 blur-xl" style="background: rgba(250,186,59,0.22);"></div>
-                                <img src="{{ $item->foto ? asset('storage/' . $item->foto) : 'https://placehold.co/320x320/png' }}" alt="{{ $item->nama }}" loading="lazy" decoding="async" class="relative w-28 h-28 mx-auto rounded-full object-cover border-4 border-[#ffe08a]/40 shadow-xl group-hover:border-[#ffe08a] group-hover:shadow-[0_15px_35px_rgba(255,224,138,0.3)] transition duration-500">
-                            </div>
-                            <h3 class="font-black text-lg mt-5 text-[#252756] group-hover:text-[#E55836] transition">{{ $item->nama }}</h3>
-                            <p class="text-sm text-[#252756]/90 font-semibold mt-1">{{ $item->jabatan }}</p>
-                            <p class="text-xs text-[#252756]/80 mt-2">{{ $item->departemen ?? 'Pengurus Inti' }}</p>
-                        </article>
+        <div x-show="activeDep" x-cloak x-transition.opacity role="dialog" aria-modal="true" aria-labelledby="department-dialog-title" class="member-dialog-overlay fixed inset-0 z-[80] flex items-center justify-center bg-[#18212e]/72 p-4 backdrop-blur-sm" @click.self="closeDepartment()" @keydown.escape.window.prevent="closeDepartment()">
+            <div x-ref="departmentDialog" tabindex="-1" x-transition class="member-dialog-panel flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-2xl">
+                <div class="flex items-center justify-between gap-4 border-b border-black/10 px-5 py-4 md:px-7">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-[#E55836]">Daftar Anggota</p>
+                        <h3 id="department-dialog-title" class="mt-1 text-xl font-black text-[#252756] md:text-2xl" x-text="activeDep"></h3>
+                    </div>
+                    <button type="button" @click="closeDepartment()" aria-label="Tutup daftar anggota" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-black/10 text-[#252756] transition hover:bg-[#FABA3B]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FABA3B]">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="overflow-y-auto overscroll-contain p-4 md:p-6">
+                    @foreach($groupedAnggota as $depName => $members)
+                        @php
+                            $orderedMembers = $members->sortBy(function ($member) {
+                                $jabatan = \Illuminate\Support\Str::lower($member->jabatan ?? '');
+                                return \Illuminate\Support\Str::contains($jabatan, ['menteri', 'kepala']) ? 0 : 1;
+                            });
+                        @endphp
+                        <ul x-show="activeDep === @js($depName)" class="space-y-3">
+                            @foreach($orderedMembers as $item)
+                                <li class="flex items-center gap-3 rounded-2xl border border-black/5 bg-[#f8fafc] p-3">
+                                    <img src="{{ $item->foto ? asset('storage/' . $item->foto) : 'https://placehold.co/96x96/png' }}" alt="" loading="lazy" decoding="async" class="h-12 w-12 shrink-0 rounded-full border-2 border-[#ffe08a]/60 object-cover">
+                                    <div class="min-w-0">
+                                        <p class="truncate font-bold text-[#252756]">{{ $item->nama }}</p>
+                                        <p class="mt-0.5 text-sm text-[#252756]/75">{{ $item->jabatan }}</p>
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
                     @endforeach
                 </div>
-            @endforeach
+            </div>
         </div>
     </div>
 </section>

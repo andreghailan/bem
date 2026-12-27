@@ -8,7 +8,6 @@
         @csrf
         <div class="grid md:grid-cols-2 gap-3">
             <div><label class="form-label">Nama</label><input type="text" name="nama" value="{{ old('nama') }}" class="form-input" required></div>
-            <div><label class="form-label">NIM</label><input type="text" name="nim" value="{{ old('nim') }}" class="form-input"></div>
             <div><label class="form-label">Jabatan</label><input type="text" name="jabatan" value="{{ old('jabatan') }}" class="form-input" required></div>
             <div>
                 <label class="form-label">Departemen</label>

@@ -34,6 +34,7 @@ Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 Route::get('/berita', [ArtikelController::class, 'berita'])->name('berita.index');
 Route::get('/artikel', [ArtikelController::class, 'index'])->name('artikel.index');
 Route::get('/artikel/{slug}', [ArtikelController::class, 'show'])->name('artikel.show');
+Route::get('/program-kerja', [ProkerController::class, 'index'])->name('proker.index');
 Route::get('/program-kerja/{slug}', [ProkerController::class, 'show'])->name('proker.show');
 
 Route::prefix('lentera')->name('portal.')->group(function () {

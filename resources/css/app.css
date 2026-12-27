@@ -11,6 +11,36 @@ body:not(.aos-ready) [data-aos] {
     visibility: visible !important;
 }
 
+.program-carousel-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.program-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.program-carousel-track > article {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+    .program-carousel-track > article {
+        flex-basis: calc((100% - 1.25rem) / 2);
+    }
+}
+
+@media (min-width: 1024px) {
+    .program-carousel-track > article {
+        flex-basis: calc((100% - 2.5rem) / 3);
+    }
+}
+
 /* Authentication pages always use the light visual system.
    Dark mode remains available for the authenticated dashboard. */
 .auth-page {
