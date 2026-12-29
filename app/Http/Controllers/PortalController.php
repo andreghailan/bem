@@ -37,7 +37,7 @@ class PortalController extends Controller
         } elseif ($sort === 'trending') {
             $query->orderByDesc('views_count');
         } elseif ($sort === 'belum_dibalas') {
-            $query->doesntHave('allReplies')->latest();
+            $query->doesntHave('allReplies')->whereNotIn('status', ['resolved', 'irrelevant'])->latest();
         } elseif ($sort === 'selesai') {
             $query->where('status', 'resolved')->latest();
         } else {

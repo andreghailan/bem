@@ -144,7 +144,7 @@
             <!-- 3-Column Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @forelse($aspirasi as $asp)
-                <article class="bg-white rounded-2xl border border-black/10 p-6 hover:shadow-xl hover:-translate-y-1 hover:border-[#E55836]/30 transition-all duration-300 flex flex-col h-full group">
+                <article class="relative bg-white rounded-2xl border border-black/10 p-6 hover:shadow-xl hover:-translate-y-1 hover:border-[#E55836]/30 transition-all duration-300 flex flex-col h-full group">
                     <div class="flex justify-between items-start mb-4">
                         <span class="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md {{ str_contains($asp->status_color, 'yellow') ? 'bg-[#FABA3B]/20 text-[#252756]' : (str_contains($asp->status_color, 'blue') ? 'bg-[#252756]/10 text-[#252756]' : 'bg-emerald-500/10 text-emerald-600') }}">
                             {{ $asp->status_label }}
