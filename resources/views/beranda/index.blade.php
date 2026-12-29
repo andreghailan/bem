@@ -421,9 +421,9 @@
         </div>
 
         <div class="flex flex-wrap justify-center gap-2.5 mt-7" data-aos="fade-up" data-aos-delay="100">
-            <button type="button" @click="setFilter('Semua')" :aria-pressed="filter === 'Semua'" :class="filter === 'Semua' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-5 py-2.5 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">Semua</button>
+            <button type="button" @click="setFilter('Semua')" :aria-pressed="filter === 'Semua'" :class="filter === 'Semua' ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-5 py-2.5 rounded-full border text-xs font-semibold transition duration-300">Semua</button>
             @foreach($departemenProker as $dep)
-                <button type="button" @click="setFilter(@js($dep))" :aria-pressed="filter === @js($dep)" :class="filter === @js($dep) ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-5 py-2.5 rounded-full border text-xs font-black uppercase tracking-wide transition duration-300">{{ $dep }}</button>
+                <button type="button" @click="setFilter(@js($dep))" :aria-pressed="filter === @js($dep)" :class="filter === @js($dep) ? 'bg-[#FABA3B] text-[#252756] border-[#FABA3B] shadow-lg shadow-[#E55836]/40 scale-105' : 'bg-white/15 text-white/90 border-white/30 hover:bg-white/20 hover:border-white/50'" class="px-5 py-2.5 rounded-full border text-xs font-semibold transition duration-300">{{ $dep }}</button>
             @endforeach
         </div>
 
@@ -443,9 +443,9 @@
                         <!-- Content Overlay -->
                         <div class="absolute left-0 right-0 bottom-0 p-4 sm:p-5 z-20 bg-gradient-to-t from-[#252756]/95 via-[#252756]/78 to-transparent">
                             <!-- Badge -->
-                            <div class="inline-flex max-w-full items-center gap-2 px-3 py-1.5 rounded-full bg-[#E55836] text-white text-[10px] font-black uppercase tracking-[0.1em] mb-2 shadow-lg shadow-[#E55836]/45 ring-1 ring-white/20 backdrop-blur-sm">
+                            <div class="inline-flex max-w-full items-center gap-2 px-3 py-1.5 rounded-full bg-[#E55836] text-white text-[10px] font-semibold tracking-normal mb-2 shadow-lg shadow-[#E55836]/45 ring-1 ring-white/20 backdrop-blur-sm">
                                 <span class="w-2 h-2 rounded-full bg-white"></span>
-                                <span class="truncate text-white font-black tracking-wide" style="text-shadow: 0 1px 3px rgba(0,0,0,0.65);">{{ $proker->departemen ?? '-' }}</span>
+                                <span class="truncate text-white font-semibold tracking-normal" style="text-shadow: 0 1px 3px rgba(0,0,0,0.65);">{{ $proker->departemen ?? '-' }}</span>
                             </div>
                             
                             <h3 class="line-clamp-2 min-h-[3.5rem] text-white text-lg md:text-xl font-black leading-tight group-hover:text-[#ffe08a] transition">{{ $proker->judul }}</h3>
@@ -546,69 +546,352 @@
     </div>
 </section>
 
-<section id="galeri" class="section-wrap py-12 md:py-16" style="background: rgba(37,39,86,0.08);">
-    <div class="rounded-[2.5rem] border border-white/10 shadow-2xl backdrop-blur-xl bg-[#252756]/85 px-6 md:px-10 py-12 md:py-16" data-aos="fade-up">
-        <div class="text-center mb-12" data-aos="fade-up">
-            <p class="inline-block px-4 py-2 rounded-full bg-[#ffe08a]/20 text-[#ffe08a] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-solid fa-camera mr-1"></i> Momen Berharga</p>
-            <h2 class="font-display text-5xl md:text-7xl text-white font-black leading-tight">Potret Aktivitas<span class="text-[#ffe08a]"> Terkini</span></h2>
-            <p class="mt-6 text-white/80 text-sm md:text-base">Kumpulan dokumentasi kegiatan terbaru BEM Kabinet NawaSena yang penuh inspirasi dan inovasi.</p>
-        </div>
+<section id="galeri" class="section-wrap py-12 md:py-16 relative" style="background: rgba(37,39,86,0.08);" x-data="{
+    useThreeD: @js($galeri->count() >= 8),
+    isVisible: false,
+    isDragging: false,
+    reducedMotion: false,
+    activePhoto: null,
+    photoOpener: null,
+    previousDocumentOverflow: null,
+    rotationX: 0,
+    rotationY: 0,
+    targetRotationX: 0,
+    targetRotationY: 0,
+    dragStartX: 0,
+    dragOriginRotationY: 0,
+    dragMoved: false,
+    dragPointerId: null,
+    suppressClickTarget: null,
+    suppressClickUntil: 0,
+    animationFrame: null,
+    observer: null,
+    motionQuery: null,
+    motionChange: null,
+    init() {
+        this.$watch('activePhoto', (photo) => {
+            this.setScrollLock(Boolean(photo));
+            if (photo) this.$nextTick(() => this.$refs.photoDialog?.focus());
+        });
+        this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        this.reducedMotion = this.motionQuery.matches;
+        this.motionChange = () => {
+            this.reducedMotion = this.motionQuery.matches;
+            if (this.reducedMotion) {
+                this.targetRotationX = this.rotationX;
+                this.targetRotationY = this.rotationY;
+                this.stopAnimation();
+            } else if (this.isVisible && !this.activePhoto) {
+                this.startAnimation();
+            }
+        };
+        this.motionQuery.addEventListener('change', this.motionChange);
+        if (!this.useThreeD || !('IntersectionObserver' in window)) return;
+        this.observer = new IntersectionObserver((entries) => {
+            const entry = entries[0];
+            this.isVisible = entry.isIntersecting;
+            if (this.isVisible && !this.reducedMotion && !this.activePhoto) {
+                this.startAnimation();
+            } else if (!this.isVisible) {
+                this.targetRotationX = 0;
+                this.targetRotationY = 0;
+                this.stopAnimation();
+            }
+        }, { threshold: 0.12 });
+        this.observer.observe(this.$el);
+    },
+    destroy() {
+        this.stopAnimation();
+        this.observer?.disconnect();
+        this.motionQuery?.removeEventListener('change', this.motionChange);
+        if (this.previousDocumentOverflow !== null) {
+            document.documentElement.style.overflow = this.previousDocumentOverflow;
+        }
+    },
+    setScrollLock(locked) {
+        const root = document.documentElement;
+        if (locked) {
+            if (this.previousDocumentOverflow === null) this.previousDocumentOverflow = root.style.overflow;
+            root.style.overflow = 'hidden';
+        } else if (this.previousDocumentOverflow !== null) {
+            root.style.overflow = this.previousDocumentOverflow;
+            this.previousDocumentOverflow = null;
+        }
+        if (locked) this.stopAnimation();
+    },
+    startAnimation() {
+        if (this.animationFrame !== null || !this.isVisible || this.reducedMotion || this.activePhoto || !this.useThreeD) return;
+        const animate = () => {
+            this.animationFrame = null;
+            if (!this.isVisible || this.reducedMotion || this.activePhoto || !this.useThreeD) return;
+            this.rotationX += (this.targetRotationX - this.rotationX) * 0.12;
+            this.rotationY += (this.targetRotationY - this.rotationY) * 0.12;
+            this.$refs.scene.style.transform = `rotateX(${this.rotationX}deg) rotateY(${this.rotationY}deg)`;
+            if (Math.abs(this.targetRotationX - this.rotationX) > 0.02 || Math.abs(this.targetRotationY - this.rotationY) > 0.02) {
+                this.animationFrame = requestAnimationFrame(animate);
+            }
+        };
+        this.animationFrame = requestAnimationFrame(animate);
+    },
+    stopAnimation() {
+        if (this.animationFrame !== null) cancelAnimationFrame(this.animationFrame);
+        this.animationFrame = null;
+    },
+    movePointer(event) {
+        if (this.isDragging) {
+            if (event.pointerId !== this.dragPointerId) return;
+            const deltaX = event.clientX - this.dragStartX;
+            if (Math.abs(deltaX) > 8) this.dragMoved = true;
+            if (this.dragMoved && !this.reducedMotion) {
+                this.targetRotationY = this.dragOriginRotationY + deltaX * 0.24;
+                this.startAnimation();
+            }
+            return;
+        }
+        if (this.reducedMotion || event.pointerType === 'touch' || !this.$refs.stage?.contains(event.target)) return;
+        const bounds = this.$refs.stage.getBoundingClientRect();
+        this.targetRotationY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 14;
+        this.targetRotationX = ((event.clientY - bounds.top) / bounds.height - 0.5) * -6;
+        this.startAnimation();
+    },
+    startDrag(event) {
+        if (this.reducedMotion || (event.pointerType === 'mouse' && event.button !== 0)) return;
+        this.isDragging = true;
+        this.dragPointerId = event.pointerId;
+        this.dragStartX = event.clientX;
+        this.dragOriginRotationY = this.rotationY;
+        this.dragMoved = false;
+        this.suppressClickTarget = null;
+    },
+    endDrag(event) {
+        if (!this.isDragging || (event.pointerId !== undefined && event.pointerId !== this.dragPointerId)) return;
+        if (this.dragMoved && event.type === 'pointerup') {
+            this.suppressClickTarget = event.target?.closest?.('[data-gallery-photo]') || null;
+            this.suppressClickUntil = performance.now() + 500;
+        }
+        this.isDragging = false;
+        this.dragPointerId = null;
+    },
+    resetPointer() {
+        if (this.isDragging || this.reducedMotion) return;
+        this.targetRotationX = 0;
+        this.targetRotationY = 0;
+        this.startAnimation();
+    },
+    preventDragClick(event) {
+        const photo = event.target.closest?.('[data-gallery-photo]');
+        if (photo && photo === this.suppressClickTarget && performance.now() < this.suppressClickUntil) {
+            event.preventDefault();
+            event.stopPropagation();
+            this.suppressClickTarget = null;
+            this.suppressClickUntil = 0;
+        }
+    },
+    openPhoto(photo, opener) {
+        this.photoOpener = opener;
+        this.activePhoto = photo;
+    },
+    closePhoto() {
+        this.activePhoto = null;
+        this.$nextTick(() => {
+            this.photoOpener?.focus();
+            this.photoOpener = null;
+        });
+    },
+}" @click.capture="preventDragClick($event)" @pointermove.window="movePointer($event)" @pointerup.window="endDrag($event)" @pointercancel.window="endDrag($event)">
+    @php
+        $galleryCount = $galeri->count();
+        $mobileGalleryCount = min(8, $galleryCount);
+        $mobileGalleryIndexes = [];
+        if ($galleryCount >= 8) {
+            for ($index = 0; $index < $mobileGalleryCount; $index++) {
+                $mobileGalleryIndexes[] = (int) round($index * $galleryCount / $mobileGalleryCount);
+            }
+        }
+        $galleryRadius = $galleryCount >= 8
+            ? (int) ceil((280 / (2 * sin(pi() / $galleryCount)) + 20) * 1.35)
+            : 0;
+        $mobileGalleryRadius = $galleryCount >= 8
+            ? (int) ceil((210 / (2 * sin(pi() / $mobileGalleryCount)) + 20) * 1.35)
+            : 0;
+    @endphp
+    <style>
+        #galeri .gallery-panel {
+            background: radial-gradient(ellipse at center, rgba(52,56,111,.92), #252756 72%);
+        }
+        #galeri .gallery-grid-background {
+            position: absolute;
+            inset: -35%;
+            border-radius: 50%;
+            opacity: .48;
+            background-image:
+                linear-gradient(rgba(250,186,59,.16) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(250,186,59,.16) 1px, transparent 1px);
+            background-size: 56px 56px;
+            transform: perspective(900px) rotateX(66deg) scale(1.35);
+            transform-origin: center 62%;
+            -webkit-mask-image: radial-gradient(ellipse at center, #000 12%, transparent 73%);
+            mask-image: radial-gradient(ellipse at center, #000 12%, transparent 73%);
+            pointer-events: none;
+        }
+        #galeri .gallery-scene {
+            position: relative;
+            height: 85vh;
+            min-height: 560px;
+            max-height: 900px;
+            overflow: hidden;
+            perspective: var(--gallery-perspective);
+            perspective-origin: center 48%;
+            transform-style: preserve-3d;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+        #galeri .gallery-scene.gallery-is-dragging {
+            cursor: grabbing;
+            user-select: none;
+        }
+        #galeri .gallery-is-dragging .gallery-cylinder-card { cursor: grabbing; }
+        #galeri .gallery-cylinder {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        #galeri .gallery-cylinder-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15rem;
+            height: 10rem;
+            margin: -5rem 0 0 -7.5rem;
+            overflow: hidden;
+            transform: rotateY(var(--gallery-angle)) translateZ(var(--gallery-radius));
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+        }
+        #galeri .gallery-centerpiece {
+            position: absolute;
+            z-index: 4;
+            top: 50%;
+            left: 50%;
+            width: min(84%, 20rem);
+            transform: translate(-50%, -50%) translateZ(calc(var(--gallery-radius) + 32px));
+            pointer-events: none;
+            text-shadow: 0 2px 18px rgba(15,23,42,.75);
+        }
+        #galeri .gallery-logo-floating {
+            animation: none;
+        }
+        #galeri .gallery-motion-enabled .gallery-logo-floating {
+            animation: gallery-logo-float 5s ease-in-out infinite;
+        }
+        @keyframes gallery-logo-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        #galeri .gallery-modal-panel {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        @media (max-width: 639px) {
+            #galeri .gallery-scene {
+                height: 85svh;
+                min-height: 520px;
+                max-height: 740px;
+                perspective: var(--gallery-mobile-perspective);
+            }
+            #galeri .gallery-cylinder-card {
+                width: 10rem;
+                height: 7rem;
+                margin: -3.5rem 0 0 -5rem;
+                transform: rotateY(var(--gallery-mobile-angle)) translateZ(var(--gallery-mobile-radius)) rotateY(var(--gallery-mobile-correction));
+            }
+            #galeri .gallery-mobile-hidden { display: none; }
+            #galeri .gallery-centerpiece {
+                width: min(80%, 17rem);
+                transform: translate(-50%, -50%) translateZ(calc(var(--gallery-mobile-radius) + 28px));
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #galeri .gallery-logo-floating { animation: none !important; }
+            #galeri .gallery-cylinder-card,
+            #galeri .gallery-modal-panel { transition: none !important; }
+        }
+    </style>
 
-        @php
-            $topRow = $galeri->take(6);
-            $bottomRow = $galeri->slice(6, 6);
-            if ($bottomRow->isEmpty()) {
-                $bottomRow = $galeri->take(6);
-            }
-        @endphp
+    <div class="gallery-panel relative overflow-hidden rounded-[2.5rem] border border-white/10 shadow-2xl bg-[#252756]/90" :class="{ 'gallery-motion-enabled': isVisible && !reducedMotion && !activePhoto }">
+        @if($galleryCount < 8)
+            <div class="gallery-grid-background" aria-hidden="true"></div>
+        @endif
 
-        <style>
-            .mask-horizontal {
-                -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-                mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-            }
-            .marquee-track {
-                display: flex;
-                width: max-content;
-                animation: marquee 30s linear infinite;
-            }
-            .marquee-wrap:hover .marquee-track {
-                animation-play-state: paused;
-            }
-            @keyframes marquee {
-                0% { transform: translateX(0); }
-                100% { transform: translateX(-50%); }
-            }
-        </style>
+        @if($galleryCount < 8)
+            <div class="relative z-10 px-5 py-10 sm:px-8 md:px-10 md:py-14">
+                <div class="text-center">
+                    @if($setting?->logo)
+                        <img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo BEM" loading="lazy" decoding="async" class="mx-auto mb-4 h-16 w-16 object-contain">
+                    @endif
+                    <p class="mb-3 inline-block rounded-full bg-[#ffe08a]/20 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#ffe08a]"><i class="fa-solid fa-camera mr-1" aria-hidden="true"></i> Momen Berharga</p>
+                    <h2 class="font-display text-4xl font-bold leading-tight text-white md:text-6xl">Potret Aktivitas <span class="text-[#ffe08a]">Terkini</span></h2>
+                    <p class="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/80 md:text-base">Kumpulan dokumentasi kegiatan terbaru BEM Kabinet NawaSena yang penuh inspirasi dan inovasi.</p>
+                </div>
 
-        <div class="mt-10 space-y-6 overflow-hidden marquee-wrap mask-horizontal">
-            <div class="marquee-track gap-4">
-                @for ($i = 0; $i < 2; $i++)
-                    @foreach($topRow as $foto)
-                        <figure class="gallery-tile flex-none w-48 md:w-64 group relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg shadow-white/10 hover:shadow-[0_20px_50px_rgba(255,224,138,0.2)] hover:border-[#ffe08a]/40 h-32 md:h-40 bg-white/5 cursor-default" data-aos="fade-up" data-aos-delay="{{ $loop->index * 40 }}">
-                            <img src="{{ asset('storage/' . $foto->foto) }}" alt="{{ $foto->judul_kegiatan }}" loading="lazy" decoding="async" class="w-full h-full object-cover brightness-75 group-hover:brightness-100">
-                            <div class="absolute inset-0 bg-[#252756]/75 opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                                <i class="fa-regular fa-image text-white text-3xl"></i>
-                            </div>
-                        </figure>
-                    @endforeach
-                @endfor
+                @if($galeri->isNotEmpty())
+                    <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
+                        @foreach($galeri as $foto)
+                            <button type="button" data-gallery-photo aria-label="Lihat foto {{ $foto->judul_kegiatan }}" @click="openPhoto({ src: @js(asset('storage/' . $foto->foto)), judul: @js($foto->judul_kegiatan), tanggal: @js(optional($foto->tanggal_kegiatan)->translatedFormat('d F Y') ?? '-') }, $event.currentTarget)" class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/20 bg-[#34386f] shadow-lg transition hover:border-[#ffe08a]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffe08a]">
+                                <img src="{{ asset('storage/' . $foto->foto) }}" alt="{{ $foto->judul_kegiatan }}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                                <span class="absolute inset-x-0 bottom-0 line-clamp-2 bg-gradient-to-t from-[#252756]/90 to-transparent p-3 text-left text-xs font-semibold text-white">{{ $foto->judul_kegiatan }}</span>
+                            </button>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="mt-8 text-center text-sm text-white/75">Belum ada dokumentasi kegiatan.</p>
+                @endif
             </div>
-
-            <div class="marquee-track gap-4" style="animation-direction: reverse;">
-                @for ($i = 0; $i < 2; $i++)
-                    @foreach($bottomRow as $foto)
-                        <figure class="gallery-tile flex-none w-48 md:w-64 group relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg shadow-white/10 hover:shadow-[0_20px_50px_rgba(255,224,138,0.2)] hover:border-[#ffe08a]/40 h-32 md:h-40 bg-white/5 cursor-default" data-aos="fade-up" data-aos-delay="{{ (6 + $loop->index) * 40 }}">
-                            <img src="{{ asset('storage/' . $foto->foto) }}" alt="{{ $foto->judul_kegiatan }}" loading="lazy" decoding="async" class="w-full h-full object-cover brightness-75 group-hover:brightness-100">
-                            <div class="absolute inset-0 bg-[#252756]/75 opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                                <i class="fa-regular fa-image text-white text-3xl"></i>
-                            </div>
-                        </figure>
+        @else
+            <div class="gallery-scene" x-ref="stage" :class="{ 'gallery-is-dragging': isDragging }" style="--gallery-radius: {{ $galleryRadius }}px; --gallery-mobile-radius: {{ $mobileGalleryRadius }}px; --gallery-perspective: {{ $galleryRadius * 4 }}px; --gallery-mobile-perspective: {{ $mobileGalleryRadius * 4 }}px;" @pointerdown="startDrag($event)" @pointerleave="resetPointer()">
+                <div class="gallery-grid-background" aria-hidden="true"></div>
+                <div x-ref="scene" class="gallery-cylinder">
+                    @foreach($galeri as $foto)
+                        @php
+                            $desktopAngle = (($loop->index + 0.5) * 360 / $galleryCount);
+                            if ($desktopAngle > 180) $desktopAngle -= 360;
+                            $mobileIndex = array_search($loop->index, $mobileGalleryIndexes, true);
+                            $mobileAngle = $mobileIndex === false ? 0 : (($mobileIndex + 0.5) * 360 / $mobileGalleryCount);
+                            if ($mobileAngle > 180) $mobileAngle -= 360;
+                            $mobileCorrection = $mobileIndex === false
+                                ? 0
+                                : -$mobileAngle + max(-18, min(18, $mobileAngle));
+                        @endphp
+                        <button type="button" data-gallery-photo aria-label="Lihat foto {{ $foto->judul_kegiatan }}" @click="openPhoto({ src: @js(asset('storage/' . $foto->foto)), judul: @js($foto->judul_kegiatan), tanggal: @js(optional($foto->tanggal_kegiatan)->translatedFormat('d F Y') ?? '-') }, $event.currentTarget)" class="gallery-cylinder-card gallery-photo group cursor-grab rounded-2xl border-2 border-white/25 bg-[#34386f] shadow-2xl shadow-[#0f172a]/50 transition duration-300 hover:border-[#ffe08a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe08a] {{ $mobileIndex === false ? 'gallery-mobile-hidden' : '' }}" style="--gallery-angle: {{ $desktopAngle }}deg; --gallery-radius: {{ $galleryRadius }}px; --gallery-mobile-angle: {{ $mobileAngle }}deg; --gallery-mobile-radius: {{ $mobileGalleryRadius }}px; --gallery-mobile-correction: {{ $mobileCorrection }}deg;">
+                            <img src="{{ asset('storage/' . $foto->foto) }}" alt="{{ $foto->judul_kegiatan }}" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        </button>
                     @endforeach
-                @endfor
+                </div>
+
+                <div class="gallery-centerpiece text-center">
+                    @if($setting?->logo)
+                        <img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo BEM" loading="lazy" decoding="async" class="gallery-logo-floating mx-auto mb-4 h-16 w-16 object-contain drop-shadow-lg md:h-20 md:w-20">
+                    @endif
+                    <h2 class="font-display text-3xl font-bold leading-tight text-white md:text-5xl">Potret Aktivitas <span class="text-[#ffe08a]">Terkini</span></h2>
+                    <p class="mt-3 text-xs leading-relaxed text-white/85 md:text-sm">Kumpulan dokumentasi kegiatan terbaru BEM Kabinet NawaSena.</p>
+                </div>
             </div>
+        @endif
+    </div>
+
+    <div x-show="activePhoto" x-cloak x-transition.opacity class="fixed inset-0 z-[90] flex items-center justify-center bg-[#18212e]/85 p-4 backdrop-blur-sm" @click.self="closePhoto()" @keydown.escape.window="if (activePhoto) closePhoto()">
+        <div x-ref="photoDialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" class="gallery-modal-panel w-full max-w-4xl rounded-3xl border border-white/15 bg-[#252756] p-4 shadow-2xl md:p-6">
+            <div class="mb-4 flex items-start justify-between gap-4">
+                <div>
+                    <h3 id="gallery-modal-title" class="font-display text-xl font-semibold text-white md:text-2xl" x-text="activePhoto?.judul"></h3>
+                    <p class="mt-1 text-sm text-white/70" x-text="activePhoto?.tanggal"></p>
+                </div>
+                <button type="button" @click="closePhoto()" aria-label="Tutup foto" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffe08a]">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <img :src="activePhoto?.src" :alt="activePhoto?.judul" class="mx-auto max-h-[68vh] w-full rounded-2xl object-contain">
         </div>
     </div>
 </section>

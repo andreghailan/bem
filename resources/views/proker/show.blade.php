@@ -14,7 +14,7 @@
                     ← Kembali ke beranda
                 </a>
 
-                <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-black leading-tight">{{ $proker->judul }}</h1>
+                <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-bold leading-tight">{{ $proker->judul }}</h1>
                 
                 <div class="flex items-center gap-4 mt-6 pb-6 border-b border-black/5">
                     <div class="w-10 h-10 rounded-full bg-[#E55836]/20 text-[#E55836] grid place-items-center font-bold">

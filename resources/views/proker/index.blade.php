@@ -15,7 +15,7 @@
                 <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#252756] text-xs font-bold uppercase tracking-widest mb-3">
                     <i class="fa-solid fa-bolt mr-1" aria-hidden="true"></i> Gerak Strategis
                 </p>
-                <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-black leading-tight">Semua Program Kerja</h1>
+                <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-bold leading-tight">Semua Program Kerja</h1>
                 <p class="mt-3 text-[#252756]/70">Jelajahi program kerja unggulan BEM berdasarkan departemen.</p>
 
                 <form method="GET" action="{{ route('proker.index') }}" class="mt-7 grid gap-3 md:grid-cols-[1fr_1fr_auto]">
@@ -48,10 +48,10 @@
                             @endif
                             <div class="absolute inset-0 bg-[#252756]/55 transition duration-300 group-hover:bg-[#252756]/70"></div>
                             <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#252756]/95 via-[#252756]/85 to-transparent p-5">
-                                <span class="mb-2 inline-flex max-w-full items-center gap-2 truncate rounded-full bg-[#E55836] px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-white">
+                                <span class="mb-2 inline-flex max-w-full items-center gap-2 truncate rounded-full bg-[#E55836] px-3 py-1.5 text-[10px] font-semibold tracking-normal text-white">
                                     <span class="h-2 w-2 shrink-0 rounded-full bg-white"></span>{{ $proker->departemen ?? '-' }}
                                 </span>
-                                <h2 class="line-clamp-2 min-h-[3.5rem] text-lg font-black leading-tight text-white transition group-hover:text-[#ffe08a]">{{ $proker->judul }}</h2>
+                                <h2 class="line-clamp-2 min-h-[3.5rem] text-lg font-semibold leading-snug text-white transition group-hover:text-[#ffe08a]">{{ $proker->judul }}</h2>
                                 <p class="mt-1.5 line-clamp-2 text-xs font-medium leading-relaxed text-white/90">{{ \Illuminate\Support\Str::limit(strip_tags($proker->deskripsi_singkat ?: $proker->konten), 100) }}</p>
                                 <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/15 pt-3">
                                     <span class="text-[11px] font-semibold uppercase tracking-wide text-[#ffe08a]">{{ $proker->status }}</span>

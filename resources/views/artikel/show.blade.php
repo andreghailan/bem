@@ -15,7 +15,7 @@
                     <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Kembali ke daftar artikel
                 </a>
 
-                <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-black leading-tight">{{ $artikel->judul }}</h1>
+                <h1 class="font-display text-4xl md:text-5xl text-[#252756] font-bold leading-tight">{{ $artikel->judul }}</h1>
                 
                 <div class="flex items-center gap-4 mt-6 pb-6 border-b border-black/5">
                     <div class="w-10 h-10 rounded-full bg-[#FABA3B]/20 text-[#E55836] grid place-items-center font-bold">
@@ -45,7 +45,7 @@
                             @foreach($related as $item)
                                 <a href="{{ route('artikel.show', $item->slug) }}" class="group block bg-white/80 backdrop-blur-md rounded-2xl border border-black/5 p-5 hover:shadow-xl hover:-translate-y-1 hover:border-[#FABA3B]/50 transition duration-300">
                                     <span class="text-[10px] font-black px-2 py-1 rounded bg-[#FABA3B]/20 text-[#E55836] uppercase tracking-wider">{{ $item->kategori }}</span>
-                                    <h3 class="font-bold text-[#252756] group-hover:text-[#E55836] mt-3 leading-snug">{{ $item->judul }}</h3>
+                                    <h3 class="font-semibold text-[#252756] group-hover:text-[#E55836] mt-3 leading-snug">{{ $item->judul }}</h3>
                                     <p class="text-xs text-[#252756]/60 mt-2">{{ optional($item->published_at)->translatedFormat('d M Y') }}</p>
                                 </a>
                             @endforeach

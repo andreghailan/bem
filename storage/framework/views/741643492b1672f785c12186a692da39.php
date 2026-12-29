@@ -23,7 +23,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -88,7 +88,24 @@
 
         main section h2.font-display:not(#hero-heading):not(.section-title) {
             font-size: clamp(2.25rem, 5vw, 4.5rem);
-            line-height: 1.08;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+
+        main h1.font-display {
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        main article h2,
+        main article h3 {
+            font-weight: 600 !important;
+            line-height: 1.3;
+        }
+
+        main p:not(.section-kicker) {
+            font-weight: 400;
+            line-height: 1.7;
         }
 
         .font-display {

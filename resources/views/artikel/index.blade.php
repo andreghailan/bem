@@ -13,7 +13,7 @@
             
             <div class="relative z-10">
                 <p class="inline-block px-4 py-2 rounded-full bg-[#FABA3B]/20 text-[#252756] text-xs font-bold uppercase tracking-widest mb-4"><i class="fa-solid fa-newspaper mr-1"></i> Informasi Terkini</p>
-                <h1 class="font-display text-5xl md:text-6xl text-[#252756] font-black leading-tight">{{ ($mode ?? 'artikel') === 'berita' ? 'Berita Terkini' : 'Artikel & Berita' }}</h1>
+                <h1 class="font-display text-5xl md:text-6xl text-[#252756] font-bold leading-tight">{{ ($mode ?? 'artikel') === 'berita' ? 'Berita Terkini' : 'Artikel & Berita' }}</h1>
                 <p class="mt-4 text-[#252756]/70 text-lg">Jelajahi informasi, berita, dan edukasi seputar BEM dan kampus.</p>
 
                 <form method="GET" class="mt-10 grid md:grid-cols-12 gap-4">
@@ -37,7 +37,7 @@
                                 </div>
                             </div>
                             <div class="p-6">
-                                <h2 class="font-black text-xl text-[#252756] group-hover:text-[#E55836] transition leading-snug">{{ \Illuminate\Support\Str::limit($item->judul, 60) }}</h2>
+                                <h2 class="font-semibold text-xl text-[#252756] group-hover:text-[#E55836] transition leading-snug">{{ \Illuminate\Support\Str::limit($item->judul, 60) }}</h2>
                                 <p class="text-sm text-[#252756]/70 mt-3 leading-relaxed">{{ \Illuminate\Support\Str::limit($item->ringkasan ?: strip_tags($item->konten), 100) }}</p>
                                 
                                 <div class="mt-5 pt-5 border-t border-black/5 flex items-center justify-between">
